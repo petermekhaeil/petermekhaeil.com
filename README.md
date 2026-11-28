@@ -14,6 +14,19 @@
 - Analytics data is stored in a Postgres database. See the API route `./src/pages/api/page-view.ts`.
 - The OpenGraph images are statically generated using [satori](https://github.com/vercel/satori). See `./src/lib/astro-opengraph-image.ts` for implementation.
 
+## WebMCP
+
+The local integration in `src/integrations/webmcp` exposes two read-only browser tools:
+
+- `search_posts` searches published titles and descriptions. Pass `query` and an optional `limit` from 1 to 10.
+- `get_post` accepts a `slug` returned by search and returns metadata and up to 24,000 characters of post text. The `truncated` field indicates omitted text.
+
+Astro prerenders a metadata index at `/webmcp/index.json` and individual post documents under `/webmcp/posts/`. Entries marked `isDraft` are excluded. Text extraction includes Markdown prose and code blocks but omits HTML and MDX components.
+
+The browser script registers tools only when `document.modelContext` or the older `navigator.modelContext` is available. It fetches data only when a tool is called. This is experimental browser WebMCP, not a remote MCP server. Native availability depends on the browser's current flag or origin-trial requirements; see the [implementation status](https://github.com/webmachinelearning/webmcp/blob/main/implementation-status.md).
+
+Run `pnpm test:webmcp` for data and mocked-browser checks. Run `pnpm build` to generate the actual endpoints and browser bundle. Native browser-agent discovery needs a separate smoke test in a compatible browser.
+
 ## Posts
 
 <!-- BLOG-POST-LIST:START -->

@@ -5,6 +5,7 @@
   "author": "Peter Mekhaeil",
   "license": "MIT",
   "scripts": {
+    "test:webmcp": "node --test src/integrations/webmcp/webmcp.test.mjs",
     "dev": "astro dev",
     "start": "astro dev",
     "build": "astro build",
