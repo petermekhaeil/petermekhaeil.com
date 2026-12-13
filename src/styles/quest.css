@@ -152,8 +152,21 @@ small {
   box-shadow: 4px 6px #211b39;
 }
 #island {
+  position: relative;
   width: 46%;
   animation: float 4s ease-in-out infinite;
+}
+#island > img {
+  width: 100%;
+  height: auto;
+}
+/* Anchor the portrait to the 168 × 142 island as the scene scales. */
+#island > .player-face {
+  position: absolute;
+  left: 20.3%;
+  top: 10.8%;
+  width: 37%;
+  image-rendering: auto;
 }
 @keyframes float {
   50% {
@@ -624,7 +637,6 @@ button:disabled {
   background-size: 500% 500%;
   image-rendering: pixelated;
 }
-#island,
 .about img {
   height: auto;
 }
