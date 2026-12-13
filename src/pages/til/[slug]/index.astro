@@ -1,6 +1,6 @@
 ---
+import QuestNote from '../../../components/QuestNote.astro';
 import BaseLayout from '../../../layouts/base.astro';
-import Markdown from '../../../components/Markdown.astro';
 import { getGitHubTilRepo } from '../../../_data/github_til_repo';
 
 export const prerender = true;
@@ -23,7 +23,5 @@ const { post } = Astro.props;
   title={post.title}
   description={post.title}
   subTitle="Today I Learned">
-  <article class="prose prose-gray mb-16 text-gray-800">
-    <Markdown content={post.content} />
-  </article>
+  <QuestNote post={post} />
 </BaseLayout>

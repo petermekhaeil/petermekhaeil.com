@@ -1,7 +1,7 @@
 ---
 import Analytics from '../components/Analytics.astro';
 import BaseHead from '../components/BaseHead.astro';
-import '@fontsource/inter';
+import '../styles/quest.css';
 
 interface Props {
   title?: string | undefined;
@@ -14,71 +14,46 @@ const { title, description, subTitle } = Astro.props;
 
 <html lang="en" class="font-sans antialiased">
   <BaseHead title={title} description={description} subTitle={subTitle} />
-  <body class="mx-auto max-w-2xl p-6 pt-4 text-gray-900 md:pt-6">
-    <header class="flex items-center pb-4 md:pb-8">
-      <h2 class="text-md whitespace-nowrap font-bold md:text-lg">
-        <a href="/">Peter Mekhaeil</a>
-      </h2>
-      <nav
-        class="flex grow items-center justify-end gap-1 font-sans text-xs md:gap-4">
-        <a
-          class="inline-flex rounded-sm p-2 transition-[background-color] hover:bg-gray-100 active:bg-gray-200"
-          href="/about">About</a
+  <body>
+    <header>
+      <nav>
+        <a class="logo" href="/" aria-label="Peter Mekhaeil home"
+          >PM<span>.</span></a
         >
-        <a
-          class="inline-flex rounded-sm p-2 transition-[background-color] hover:bg-gray-100 active:bg-gray-200"
-          href="/today-i-learned">
-          <span class="hidden sm:block">Today I Learned</span>
-          <span class="display sm:hidden">TIL</span>
-        </a>
-        <a
-          class="inline-flex rounded-sm p-2 transition-[background-color] hover:bg-gray-100 active:bg-gray-200"
-          href="/projects">Projects</a
-        >
-        <a
-          class="inline-flex p-2"
-          href="https://twitter.com/petermekh"
-          title="Twitter"
-          target="_blank"
-          rel="me noopener">
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width="16"
-            height="16"
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            stroke-linejoin="round"
-            class="lucide lucide-twitter">
-            <path
-              d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"
-            ></path>
-          </svg>
-        </a>
+        {
+          (
+            [
+              ['/writing/', 'Writing'],
+              ['/about/', 'About'],
+              ['/today-i-learned/', 'TIL'],
+              ['/projects/', 'Projects']
+            ] as const
+          ).map(([href, label]) => (
+            <a
+              href={href}
+              aria-current={
+                Astro.url.pathname.replace(/\/$/, '') === href.slice(0, -1)
+                  ? 'page'
+                  : undefined
+              }>
+              {label}
+            </a>
+          ))
+        }
       </nav>
     </header>
-
-    <main class="min-h-screen pb-6">
-      <slot />
-    </main>
-
-    <footer class="mt-3 flex pt-3 pb-6 text-center text-xs text-gray-500">
-      <div class="grow text-left">Peter Mekhaeil</div>
-      <div>
-        <a
-          class="mr-4 border-b border-gray-300 text-gray-600 transition-[border-color] hover:border-gray-600"
-          href="/dashboard">Dashboard</a
-        >
-        <a
-          class="border-b border-gray-300 text-gray-600 transition-[border-color] hover:border-gray-600"
-          target="_blank"
-          href="https://github.com/petermekhaeil">GitHub</a
+    <main><slot /></main>
+    <footer>
+      <div class="wrap">
+        <a href="/">© Peter Mekhaeil</a><a href="/dashboard">Dashboard</a><a
+          href="https://twitter.com/petermekh"
+          rel="me">Twitter</a
+        ><a href="https://github.com/petermekhaeil">GitHub ↗</a><a
+          href="#"
+          aria-label="Back to top">↑</a
         >
       </div>
     </footer>
-
     <Analytics />
   </body>
 </html>

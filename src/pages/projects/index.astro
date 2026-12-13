@@ -1,39 +1,40 @@
 ---
 import BaseLayout from '../../layouts/base.astro';
-import Project from '../../components/Project.astro';
+import QuestBanner from '../../components/QuestBanner.astro';
 import projects from '../../_data/projects.json';
-import projects_github from '../../_data/projects_github.json';
-
+import openSource from '../../_data/projects_github.json';
 export const prerender = true;
+const icons: Record<string, string> = {
+  Coached: 'shoe',
+  'Singtel Shop': 'bag',
+  'cvAI.app': 'paper',
+  'Page Speed Insights': 'meter'
+};
 ---
 
-<BaseLayout>
-  <h1 class="mb-1 text-2xl font-bold">Projects</h1>
-  <div class="my-6">
-    <ul role="list" class="grid grid-cols-1 gap-y-12">
-      {
-        projects.map((project) => (
-          <Project
-            name={project.name}
-            description={project.description}
-            links={project.links}
-          />
-        ))
-      }
-    </ul>
-  </div>
-  <h2 class="my-8 text-xl font-bold">Open Source</h2>
-  <div class="my-6">
-    <ul role="list" class="grid grid-cols-1 gap-y-12">
-      {
-        projects_github.map((project) => (
-          <Project
-            name={project.name}
-            description={project.description}
-            links={project.links}
-          />
-        ))
-      }
-    </ul>
+<BaseLayout title="Projects">
+  <QuestBanner label="INVENTORY" title="Projects" icon="chest" />
+  <div class="wrap projects">
+    {
+      [...projects, ...openSource].map(({ name, description, links }, i) => (
+        <div class="card">
+          <div class="cover">
+            <img src={`/quest/${icons[name] ?? 'chest'}.png`} alt="" />
+          </div>
+          <div>
+            <>
+              <small>{i < projects.length ? 'FEATURED' : 'OPEN SOURCE'}</small>
+              <h2>{name}</h2>
+              <p>{description}</p>
+            </>
+            <div class="urls">
+              {links.map((link) => (
+                <a href={link.url}>{link.text} ↗</a>
+              ))}
+            </div>
+          </div>
+        </div>
+      ))
+    }
   </div>
 </BaseLayout>

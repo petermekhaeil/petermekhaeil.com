@@ -19,7 +19,7 @@ function Template() {
       <div tw="flex">
           <img
           tw="rounded-full h-74"
-          src="https://petermekhaeil.com/assets/profile.png"
+          src="data:image/jpeg;base64,${readFileSync('public/quest/petermekh.jpg').toString('base64')}"
         />
       </div>
       <div tw="flex flex-col px-10 grow text-[28px] h-70 justify-center">

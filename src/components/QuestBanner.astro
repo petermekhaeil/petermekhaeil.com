@@ -1,0 +1,20 @@
+---
+interface Props {
+  title: string;
+  label: string;
+  icon?: string;
+  back?: string;
+}
+const { title, label, icon, back } = Astro.props;
+---
+
+<section class="banner">
+  <img class="sky" src="/quest/sky.png" alt="" />
+  <div class="hero">
+    <div>
+      <small>{back ? <a href={back}>← {label}</a> : label}</small>
+      <h1>{title}</h1>
+    </div>
+    {icon && <img class="badge" src={`/quest/${icon}.png`} alt="" />}
+  </div>
+</section>

@@ -1,4 +1,5 @@
 ---
+import QuestBanner from '../../components/QuestBanner.astro';
 import { ChartTotalVisits } from '../../components/ChartTotalVisits';
 import BaseLayout from '../../layouts/base.astro';
 import { neon } from '@neondatabase/serverless';
@@ -154,11 +155,11 @@ const botData = topN(
 );
 ---
 
-<BaseLayout>
-  <h1 class="mb-1 text-2xl font-bold">Analytics</h1>
+<BaseLayout title="Dashboard">
+  <QuestBanner label="SITE STATS" title="Dashboard" icon="meter" />
   {
     table.length > 0 ? (
-      <div class="m-auto my-8 mb-12 max-w-2xl text-sm">
+      <div class="mx-auto my-8 mb-12 w-11/12 max-w-2xl text-sm">
         <h2 class="my-8 text-xl font-bold">Total Visits</h2>
         <ChartTotalVisits client:load data={dateData} />
 

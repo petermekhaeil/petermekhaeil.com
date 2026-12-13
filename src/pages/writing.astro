@@ -1,0 +1,12 @@
+---
+import BaseLayout from '../layouts/base.astro';
+import QuestBanner from '../components/QuestBanner.astro';
+import QuestList from '../components/QuestList.astro';
+import { getWriting } from '../_data/writing';
+export const prerender = true;
+---
+
+<BaseLayout title="Writing">
+  <QuestBanner label="QUEST LOG" title="Writing" icon="book" />
+  <QuestList archive="articles" items={await getWriting()} />
+</BaseLayout>
