@@ -1,0 +1,21 @@
+---
+import Markdown from './Markdown.astro';
+import QuestBanner from './QuestBanner.astro';
+
+interface Props {
+  post: { title: string; content: string; date: string };
+}
+const { post } = Astro.props;
+// The TIL feed includes the title in both metadata and Markdown.
+const content = post.content.trimStart().replace(/^#[ \t]+[^\n]*(?:\n|$)/, '');
+---
+
+<QuestBanner
+  label="TODAY I LEARNED"
+  back="/today-i-learned/"
+  title={post.title.trim().replaceAll('`', '')}
+/>
+<article class="reader">
+  <time class="date">{post.date}</time>
+  <Markdown content={content} />
+</article>

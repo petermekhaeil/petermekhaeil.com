@@ -1,7 +1,6 @@
 ---
-import QuestBanner from '../../../components/QuestBanner.astro';
+import QuestNote from '../../../components/QuestNote.astro';
 import BaseLayout from '../../../layouts/base.astro';
-import Markdown from '../../../components/Markdown.astro';
 import { getGitHubTilRepo } from '../../../_data/github_til_repo';
 
 export const prerender = true;
@@ -24,13 +23,5 @@ const { post } = Astro.props;
   title={post.title}
   description={post.title}
   subTitle="Today I Learned">
-  <QuestBanner
-    label="TODAY I LEARNED"
-    back="/today-i-learned/"
-    title={post.title}
-  />
-  <article class="reader">
-    <time class="date">{post.date}</time>
-    <Markdown content={post.content.replace(/^# .+\n?/, '')} />
-  </article>
+  <QuestNote post={post} />
 </BaseLayout>
