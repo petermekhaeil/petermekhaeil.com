@@ -640,3 +640,40 @@ button:disabled {
 .about img {
   height: auto;
 }
+
+/* Keep the artwork and links together when a phone rotates. */
+@media (orientation: landscape) and (min-width: 540px) and (max-height: 520px) {
+  nav {
+    height: 52px;
+  }
+  .intro .hero {
+    flex-direction: row;
+    text-align: left;
+    padding: 4vh 0;
+    gap: 12px;
+  }
+  .intro small,
+  .intro .actions {
+    justify-content: flex-start;
+    gap: clamp(10px, 2vw, 20px);
+  }
+  .intro h1 {
+    font-size: clamp(60px, min(12vw, 20vh), 96px);
+    margin: 4vh 0;
+  }
+  .intro p {
+    font-size: clamp(14px, 2.3vw, 18px);
+    margin-bottom: 4vh;
+  }
+  .intro .actions {
+    font-size: clamp(14px, 2vw, 17px);
+  }
+  .intro .start {
+    font-size: 24px;
+    padding: 8px 14px;
+  }
+  #island {
+    width: min(44%, 83vh);
+    flex-shrink: 0;
+  }
+}
