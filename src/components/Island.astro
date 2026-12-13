@@ -1,0 +1,200 @@
+---
+import sharp from 'sharp';
+
+import portrait from '../assets/quest/peter-sprite.webp?url&inline';
+
+// Split the original pixel art once at build time. Each pair bounds two
+// scanlines of the duck, excluding the leaves and tree behind it.
+const source = sharp('src/assets/quest/island.webp');
+const { data, info } = await source
+  .clone()
+  .ensureAlpha()
+  .raw()
+  .toBuffer({ resolveWithObject: true });
+const rows = [
+  [100, 108],
+  [98, 110],
+  [96, 112],
+  [96, 112],
+  [94, 112],
+  [94, 118],
+  [96, 120],
+  [98, 118],
+  [98, 118],
+  [100, 116]
+] as const;
+const pixels = Buffer.alloc(26 * 20 * 4);
+for (let y = 0; y < 20; y++) {
+  const [left, right] = rows[Math.floor(y / 2)]!;
+  const start = ((72 + y) * info.width + left) * 4;
+  const end = start + (right - left) * 4;
+  pixels.set(
+    new Uint8Array(data.buffer, data.byteOffset + start, end - start),
+    (y * 26 + left - 94) * 4
+  );
+  // Reveal sky above the shrub line and grass below it during the wobble.
+  for (let i = start; i < end; i += 4)
+    data.writeUInt32BE(y < 12 ? 0 : 0x81db39ff, i);
+}
+const coins = [
+  { x: 13, y: 31, frequency: 659 },
+  { x: 27, y: 25, frequency: 784 },
+  { x: 41, y: 31, frequency: 988 }
+];
+for (const { x, y } of coins) {
+  for (let row = y - 5; row < y + 5; row++) {
+    const offset = (row * info.width + x - 4) * 4;
+    data.fill(0, offset, offset + 32);
+  }
+}
+async function inline(image: sharp.Sharp) {
+  const bytes = await image.webp({ lossless: true }).toBuffer();
+  return 'data:image/webp;base64,' + bytes.toString('base64');
+}
+const [island, duck, coin] = await Promise.all([
+  inline(sharp(data, { raw: info })),
+  inline(sharp(pixels, { raw: { width: 26, height: 20, channels: 4 } })),
+  inline(source.extract({ left: 9, top: 26, width: 8, height: 10 }))
+]);
+---
+
+<div
+  id="island"
+  role="group"
+  aria-label="Peter coding beside a rubber duck on a floating island">
+  <img src={island} width="168" height="142" alt="" />
+  <img class="player-face" src={portrait} width="560" height="504" alt="" />
+  <button class="duck" type="button" aria-label="Squeak the rubber duck">
+    <img src={duck} width="26" height="20" alt="" draggable="false" />
+  </button>
+  {
+    coins.map(({ x, y, frequency }, i) => (
+      <button
+        class="coin"
+        type="button"
+        aria-label={`Bounce coin ${i + 1} and play a chime`}
+        data-tone={frequency}
+        style={`left:${(100 * x) / 168}%;top:${(100 * y) / 142}%`}>
+        <img src={coin} width="8" height="10" alt="" draggable="false" />
+      </button>
+    ))
+  }
+</div>
+<style>
+  .duck {
+    position: absolute;
+    left: calc(100% * 94 / 168);
+    top: calc(100% * 72 / 142);
+    width: calc(100% * 26 / 168);
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .duck img {
+    width: 100%;
+    height: auto;
+    transform-origin: 50% 100%;
+    pointer-events: none;
+  }
+  .coin {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    width: calc(100% / 12);
+    height: max(16%, 40px);
+    display: grid;
+    place-items: center;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .coin img {
+    width: calc(100% * 8 / 14);
+    height: auto;
+    pointer-events: none;
+  }
+  .duck:focus-visible,
+  .coin:focus-visible {
+    outline: 2px dashed var(--ink);
+  }
+  @media (hover: hover) {
+    .coin:hover img {
+      filter: brightness(1.15);
+    }
+  }
+</style>
+
+<script>
+  let audio: AudioContext | undefined;
+  async function play(frequency?: number) {
+    if (!window.AudioContext) return;
+    audio ??= new AudioContext();
+    if (audio.state !== 'running') await audio.resume();
+    const now = audio.currentTime;
+    const tone = audio.createOscillator();
+    const volume = audio.createGain();
+    tone.type = 'triangle';
+    if (frequency === undefined) {
+      // A quick squeeze and release with a softer, descending tail.
+      tone.frequency.setValueAtTime(670, now);
+      tone.frequency.exponentialRampToValueAtTime(1290, now + 0.045);
+      tone.frequency.exponentialRampToValueAtTime(930, now + 0.11);
+      tone.frequency.exponentialRampToValueAtTime(1120, now + 0.145);
+      tone.frequency.exponentialRampToValueAtTime(510, now + 0.215);
+      volume.gain.setValueAtTime(0, now);
+      volume.gain.linearRampToValueAtTime(0.095, now + 0.018);
+      volume.gain.linearRampToValueAtTime(0.06, now + 0.14);
+      volume.gain.exponentialRampToValueAtTime(0.0001, now + 0.22);
+    } else {
+      tone.frequency.setValueAtTime(frequency, now);
+      tone.frequency.setValueAtTime(frequency * 1.5, now + 0.055);
+      volume.gain.setValueAtTime(0, now);
+      volume.gain.linearRampToValueAtTime(0.11, now + 0.005);
+      volume.gain.exponentialRampToValueAtTime(0.0001, now + 0.32);
+    }
+    tone.connect(volume).connect(audio.destination);
+    tone.start(now);
+    tone.stop(now + 0.33);
+  }
+
+  for (const button of document.querySelectorAll<HTMLButtonElement>(
+    '#island button'
+  )) {
+    button.addEventListener('click', () => {
+      const frequency = button.dataset.tone;
+      const sprite = button.querySelector('img')!;
+      sprite.getAnimations().forEach((animation) => animation.cancel());
+      if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        sprite.animate(
+          [{ filter: 'brightness(1.5)' }, { filter: 'brightness(1)' }],
+          240
+        );
+      } else if (!frequency) {
+        sprite.animate(
+          [
+            { transform: 'rotate(0deg) scale(1)' },
+            { transform: 'rotate(-7deg) scale(1.06,0.86)', offset: 0.2 },
+            { transform: 'rotate(6deg) scale(0.97,1.05)', offset: 0.45 },
+            { transform: 'rotate(-3deg) scale(1)', offset: 0.72 },
+            { transform: 'rotate(0deg) scale(1)' }
+          ],
+          { duration: 360, easing: 'ease-in-out' }
+        );
+      } else {
+        sprite.animate(
+          [
+            { transform: 'translateY(0)', easing: 'ease-out' },
+            {
+              transform: 'translateY(-145%) scaleX(0.35)',
+              offset: 0.38,
+              easing: 'ease-in'
+            },
+            { transform: 'translateY(-55%) scaleX(1)', offset: 0.68 },
+            { transform: 'translateY(6%) scale(1.12, 0.88)', offset: 0.8 },
+            { transform: 'translateY(0)' }
+          ],
+          420
+        );
+      }
+      // Keep the animation working even when the browser blocks sound.
+      void play(frequency ? Number(frequency) : undefined).catch(() => {});
+    });
+  }
+</script>
