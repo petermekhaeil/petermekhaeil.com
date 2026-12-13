@@ -1,23 +1,24 @@
+/* Bundle the WOFF2 subsets with the styles so text can render without font requests. */
 @font-face {
   font-family: J;
-  font-display: swap;
-  src: url(/quest/1.ttf);
+  font-display: block;
+  src: url('../assets/quest/jersey.woff2?inline') format('woff2');
 }
 @font-face {
   font-family: P;
-  font-display: swap;
-  src: url(/quest/2.ttf);
+  font-display: block;
+  src: url('../assets/quest/quest-label.woff2?inline') format('woff2');
 }
 @font-face {
   font-family: S;
-  font-display: swap;
-  src: url(/quest/3.ttf);
+  font-display: block;
+  src: url('../assets/quest/space-medium.woff2?inline') format('woff2');
 }
 @font-face {
   font-family: S;
-  font-display: swap;
+  font-display: block;
   font-weight: bold;
-  src: url(/quest/4.ttf);
+  src: url('../assets/quest/space-bold.woff2?inline') format('woff2');
 }
 * {
   box-sizing: border-box;
@@ -633,7 +634,7 @@ button:disabled {
 .item-icon {
   flex-shrink: 0;
   aspect-ratio: 1;
-  background: url(/quest/icons.png) no-repeat;
+  background: url('../assets/quest/icons.webp?inline') no-repeat;
   background-size: 500% 500%;
   image-rendering: pixelated;
 }

@@ -19,7 +19,12 @@ const icons: Record<string, string> = {
       [...projects, ...openSource].map(({ name, description, links }, i) => (
         <div class="card">
           <div class="cover">
-            <img src={`/quest/${icons[name] ?? 'chest'}.png`} alt="" />
+            <img
+              width="34"
+              height="22"
+              src={`/quest/${icons[name] ?? 'chest'}.png`}
+              alt=""
+            />
           </div>
           <div>
             <>
