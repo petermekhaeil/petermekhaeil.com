@@ -157,6 +157,10 @@ small {
   width: 46%;
   animation: float 4s ease-in-out infinite;
 }
+/* Mask the baked-in coins underneath the interactive tiles. */
+#island > .terrain {
+  clip-path: polygon(0 0, 100% 0, 100% 100%, 0 100%, 0 27%, 28% 27%, 28% 13%, 0 13%);
+}
 #island > img {
   width: 100%;
   height: auto;

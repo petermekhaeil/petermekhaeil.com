@@ -1,6 +1,7 @@
 ---
 import portrait from '../assets/quest/peter-sprite.webp?url&inline';
 import island from '../assets/quest/island.webp?url&inline';
+import Coins from '../components/Coins.astro';
 import lives from '../assets/quest/lives.webp?url&inline';
 import sky from '../assets/quest/sky.webp?url&inline';
 import BaseLayout from '../layouts/base.astro';
@@ -27,9 +28,9 @@ export const prerender = true;
       </div>
       <div
         id="island"
-        role="img"
+        role="group"
         aria-label="Peter coding beside a duck on a floating island">
-        <img src={island} width="168" height="142" alt="" />
+        <img class="terrain" src={island} width="168" height="142" alt="" />
         <img
           class="player-face"
           src={portrait}
@@ -37,6 +38,7 @@ export const prerender = true;
           height="504"
           alt=""
         />
+        <Coins />
       </div>
     </div>
   </section>
