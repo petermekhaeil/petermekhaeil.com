@@ -40,16 +40,6 @@ const { title, description, subTitle } = Astro.props;
             </a>
           ))
         }
-        <button id="sound" aria-label="Toggle sound" aria-pressed="false"
-          ><svg width="23" height="20" viewBox="0 0 23 20" fill="currentColor"
-            ><path d="M1 7h4V5h3V3h3v14H8v-2H5v-2H1z"></path><path
-              id="waves"
-              stroke="currentColor"
-              stroke-width="2"
-              fill="none"
-              d="M15 7l6 6m0-6l-6 6"></path></svg
-          ></button
-        >
       </nav>
     </header>
     <main><slot /></main>
@@ -65,38 +55,5 @@ const { title, description, subTitle } = Astro.props;
       </div>
     </footer>
     <Analytics />
-    <script>
-      const sound = document.querySelector<HTMLButtonElement>('#sound')!;
-      let audio: AudioContext | undefined;
-      sound.addEventListener('click', () => {
-        const active = sound.getAttribute('aria-pressed') !== 'true';
-        sound.setAttribute('aria-pressed', String(active));
-        sound
-          .querySelector('#waves')
-          ?.setAttribute(
-            'd',
-            active ? 'M14 6q4 4 0 8M18 3q7 7 0 14' : 'M15 7l6 6m0-6l-6 6'
-          );
-      });
-      document.addEventListener('click', (event) => {
-        if (
-          sound.getAttribute('aria-pressed') !== 'true' ||
-          !(event.target instanceof Element && event.target.closest('a,button'))
-        )
-          return;
-        audio ??= new AudioContext();
-        const osc = audio.createOscillator(),
-          gain = audio.createGain(),
-          now = audio.currentTime;
-        osc.type = 'square';
-        osc.frequency.value = 440;
-        osc.frequency.setValueAtTime(660, now + 0.065);
-        gain.gain.value = 0.035;
-        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
-        osc.connect(gain).connect(audio.destination);
-        osc.start();
-        osc.stop(now + 0.2);
-      });
-    </script>
   </body>
 </html>

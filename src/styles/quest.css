@@ -86,20 +86,12 @@ nav a:hover,
   text-decoration: underline;
   text-underline-offset: 5px;
 }
-#sound,
 .start {
   border: 3px solid #211b39;
   background: var(--accent);
   box-shadow: 3px 4px #211b39;
   color: #211b39;
   border-radius: 6px;
-}
-#sound {
-  display: grid;
-  place-items: center;
-  width: 42px;
-  height: 38px;
-  background: #fffdf5;
 }
 .intro,
 .banner {
@@ -155,8 +147,7 @@ small {
   border-left: 12px solid;
   margin-right: 4px;
 }
-.start:hover,
-#sound:hover {
+.start:hover {
   transform: translate(-1px, -2px);
   box-shadow: 4px 6px #211b39;
 }
@@ -218,10 +209,6 @@ h2 {
   }
   .logo {
     font-size: 36px;
-  }
-  #sound {
-    width: 34px;
-    height: 32px;
   }
   .hero {
     flex-direction: column;
@@ -539,10 +526,6 @@ button:disabled {
   }
   .logo {
     font-size: 30px;
-  }
-  #sound {
-    width: 30px;
-    height: 29px;
   }
   .banner .hero {
     flex-direction: row;
