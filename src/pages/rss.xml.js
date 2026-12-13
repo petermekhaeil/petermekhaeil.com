@@ -14,8 +14,7 @@ export async function GET(context) {
   return rss({
     stylesheet: 'pretty-feed-v3.xsl',
     title: 'Peter Mekhaeil',
-    description:
-      'I’m a principal engineer. I build products and developer tools and write about what I learn.',
+    description: 'Software engineer. I like to build things.',
     site: context.site,
     items: blog.map((post) => {
       return {
