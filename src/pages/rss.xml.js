@@ -15,7 +15,7 @@ export async function GET(context) {
     stylesheet: 'pretty-feed-v3.xsl',
     title: 'Peter Mekhaeil',
     description:
-      'I am an experienced web developer with a focus on optimizing performance and delivering a seamless user experience. I teach web development using the latest technologies.',
+      'I am an experienced web developer with a focus on optimizing performance and delivering a seamless user experience. I like to build things and write about what I learn.',
     site: context.site,
     items: blog.map((post) => {
       return {
