@@ -27,10 +27,15 @@ const topics = [
   /enterprise front end/i
 ];
 
-export function questIcon(title: string, index: number) {
+export function questIconIndex(title: string, index: number) {
   const match = topics.findIndex((pattern) => pattern.test(title));
   // Change the step on each pass through the sheet for longer note archives.
   const step = [7, 13, 9, 17, 11][Math.floor(index / 25) % 5] ?? 7;
   const icon = match >= 0 ? match : (index * step + 6) % 25;
+  return icon;
+}
+
+export function questIcon(title: string, index: number) {
+  const icon = questIconIndex(title, index);
   return `${(icon % 5) * 25}% ${Math.floor(icon / 5) * 25}%`;
 }
