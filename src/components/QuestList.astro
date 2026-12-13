@@ -1,0 +1,79 @@
+---
+import { questIcon } from '../lib/quest-icons';
+interface Props {
+  items: { title: string; url: string; date: string }[];
+  archive?: string;
+}
+const { items, archive } = Astro.props;
+---
+
+<div id="writing">
+  {
+    archive ? (
+      <div class="row filters">
+        <>
+          <input
+            aria-label="Search titles"
+            type="search"
+            placeholder={`Search ${items.length} ${archive}…`}
+          />
+          <button class="start" id="random">
+            Surprise me
+          </button>
+        </>
+      </div>
+    ) : (
+      <div class="row">
+        <>
+          <h2>Latest writing</h2>
+          <a id="more" href="/writing/">
+            View all →
+          </a>
+        </>
+      </div>
+    )
+  }
+  <p hidden id="empty">No matches. Try another title.</p>
+  <div id="list">
+    {
+      items.map(({ title, url, date }, i) => (
+        <a href={url}>
+          <>
+            <i
+              class="item-icon"
+              aria-hidden="true"
+              style={{ backgroundPosition: questIcon(title, i) }}
+            />
+            <span>{title}</span>
+            <time>{date}</time>
+          </>
+        </a>
+      ))
+    }
+  </div>
+</div>
+<script>
+  const search = document.querySelector<HTMLInputElement>('#writing input');
+  const random = document.querySelector<HTMLButtonElement>('#random');
+  const empty = document.querySelector<HTMLElement>('#empty');
+  if (search && random && empty) {
+    const rows = Array.from(
+      document.querySelectorAll<HTMLAnchorElement>('#list a')
+    );
+    const update = () => {
+      const query = search.value.trim().toLowerCase();
+      rows.forEach(
+        (row) => (row.hidden = !row.textContent?.toLowerCase().includes(query))
+      );
+      random.disabled = !rows.some((row) => !row.hidden);
+      empty.hidden = !random.disabled;
+    };
+    search.addEventListener('input', update);
+    window.addEventListener('pageshow', update);
+    random.addEventListener('click', () => {
+      const matches = rows.filter((row) => !row.hidden);
+      const pick = matches[Math.floor(Math.random() * matches.length)];
+      if (pick) location.href = pick.href;
+    });
+  }
+</script>
