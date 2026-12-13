@@ -81,7 +81,7 @@ nav {
   color: #f25151;
 }
 nav a:hover,
-.github:hover,
+.actions a:not(.start):hover,
 #more:hover {
   text-decoration: underline;
   text-underline-offset: 5px;
@@ -139,7 +139,9 @@ small {
   margin: 0 0 28px;
 }
 .actions {
-  gap: 32px;
+  flex-wrap: wrap;
+  gap: clamp(12px, 4vw, 32px);
+  white-space: nowrap;
   font-weight: bold;
 }
 .start {
@@ -226,6 +228,9 @@ h2 {
     padding: 30px 0 15px;
     text-align: center;
     gap: 18px;
+  }
+  .actions {
+    font-size: clamp(14px, 4vw, 18px);
   }
   small,
   .actions {
