@@ -9,6 +9,7 @@ import vercel from '@astrojs/vercel';
 
 // https://astro.build/config
 export default defineConfig({
+  build: { inlineStylesheets: 'always' },
   adapter: vercel({
     edgeMiddleware: true
   }),

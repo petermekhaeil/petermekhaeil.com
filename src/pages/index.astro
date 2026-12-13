@@ -1,4 +1,8 @@
 ---
+import portrait from '../assets/quest/peter-sprite.webp?url&inline';
+import island from '../assets/quest/island.webp?url&inline';
+import lives from '../assets/quest/lives.webp?url&inline';
+import sky from '../assets/quest/sky.webp?url&inline';
 import BaseLayout from '../layouts/base.astro';
 import QuestList from '../components/QuestList.astro';
 import { getWriting } from '../_data/writing';
@@ -7,10 +11,12 @@ export const prerender = true;
 
 <BaseLayout title="Peter Mekhaeil">
   <section class="intro">
-    <img class="sky" src="/quest/sky.png" alt="" />
+    <img class="sky" src={sky} alt="" />
     <div class="hero">
       <div>
-        <small><img id="lives" src="/quest/lives.png" alt="" />PLAYER 01</small>
+        <small
+          ><img id="lives" width="36" height="9" src={lives} alt="" />PLAYER 01</small
+        >
         <h1>Peter <br />Mekhaeil</h1>
         <p>Software engineer. I like to build things.</p>
         <div class="actions">
@@ -23,12 +29,12 @@ export const prerender = true;
         id="island"
         role="img"
         aria-label="Peter coding beside a duck on a floating island">
-        <img src="/quest/island.png" width="168" height="142" alt="" />
+        <img src={island} width="168" height="142" alt="" />
         <img
           class="player-face"
-          src="/quest/peter-sprite.png"
-          width="1322"
-          height="1190"
+          src={portrait}
+          width="560"
+          height="504"
           alt=""
         />
       </div>
