@@ -10,7 +10,7 @@ const {
   description = 'Peter is a software engineer with a focus on optimizing performance and delivering a seamless user experience.'
 } = Astro.props;
 
-const urlStr = Astro.url.toString();
+const urlStr = new URL(Astro.url.pathname, Astro.site ?? Astro.url).toString();
 const urlWithTrailingSlash = urlStr.endsWith('/') ? urlStr : urlStr + '/';
 const opengraphImageUrl = new URL(`./opengraph-image.png`, urlWithTrailingSlash);
 ---
