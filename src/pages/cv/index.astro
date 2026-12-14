@@ -9,10 +9,13 @@ export const prerender = true;
 <CvLayout
   title="CV — Peter Mekhaeil"
   description="Peter Mekhaeil's curriculum vitae.">
-  <a
-    class="mb-5 inline-block text-sm font-medium text-gray-600 underline underline-offset-4 print:hidden"
-    href="/cv/illustrated/">View Illustrated CV →</a
-  >
+  <div
+    class="mb-5 flex flex-wrap items-center justify-between gap-3 text-sm font-medium text-gray-600 underline-offset-4 print:hidden">
+    <a class="underline" href="/cv/illustrated/">View Illustrated CV →</a>
+    <a class="underline" href="/cv/Peter-Mekhaeil-CV.pdf" download
+      >Download PDF ↓</a
+    >
+  </div>
   <article class="prose prose-gray mb-16 text-gray-800">
     <Markdown content={cv} />
   </article>

@@ -52,7 +52,14 @@ const sections = blocks.map((block) => {
     </div>
     <div class="columns" style={`--badges:url(${icons})`}>
       <aside aria-label="CV navigation">
-        <a class="start" href="/cv/">Professional CV</a>
+        <div class="cv-links">
+          <a class="start" href="/cv/">Professional CV</a>
+          <a
+            class="download"
+            href="/cv/illustrated/Peter-Mekhaeil-Illustrated-CV.pdf"
+            download>Download PDF ↓</a
+          >
+        </div>
         <div class="menu">
           <small>SECTIONS</small>
           {
@@ -202,6 +209,16 @@ const sections = blocks.map((block) => {
     padding: 10px;
     font-size: 28px;
   }
+  .cv-links {
+    display: grid;
+    gap: 18px;
+    text-align: center;
+  }
+  .download {
+    font-weight: bold;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
   .menu {
     margin-top: 32px;
   }
@@ -283,6 +300,12 @@ const sections = blocks.map((block) => {
     aside {
       position: static;
       margin-bottom: 32px;
+    }
+    .cv-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px 24px;
     }
     .start {
       width: fit-content;
