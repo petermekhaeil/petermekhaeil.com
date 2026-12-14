@@ -54,11 +54,16 @@ const sections = blocks.map((block) => {
       <aside aria-label="CV navigation">
         <div class="cv-links">
           <a class="start" href="/cv/">Professional CV</a>
-          <a
-            class="download"
-            href="/cv/illustrated/Peter-Mekhaeil-Illustrated-CV.pdf"
-            download>Download PDF ↓</a
-          >
+          {
+            import.meta.env.PROD && (
+              <a
+                class="download"
+                href="/cv/illustrated/Peter-Mekhaeil-Illustrated-CV.pdf"
+                download>
+                Download PDF ↓
+              </a>
+            )
+          }
         </div>
         <div class="menu">
           <small>SECTIONS</small>
@@ -373,48 +378,69 @@ const sections = blocks.map((block) => {
       font-size: 34px;
     }
   }
+  @page {
+    size: A4;
+    margin: 13mm 15mm;
+  }
   @media print {
     :global(header),
     :global(footer),
     aside,
-    .sky,
-    .portrait,
     small,
-    h2 span {
+    .portrait::before,
+    .portrait::after {
       display: none;
     }
     :global(body) {
-      background: white;
+      print-color-adjust: exact;
     }
     .sheet,
     .columns {
-      display: block;
       width: 100%;
       padding: 0;
     }
+    .columns {
+      display: block;
+    }
     .intro {
-      background: none;
-      padding-bottom: 10px;
+      border: 2px solid;
+    }
+    .sheet {
+      grid-template-columns: 1fr 16%;
+      padding: 12px 16px;
+      gap: 4%;
+    }
+    .portrait {
+      box-shadow:
+        3px 3px var(--ink),
+        inset 0 0 0 3px var(--paper);
+      border-width: 2px;
+    }
+    .identity :global(h1) {
+      font-size: 33pt;
+      margin: 0;
+    }
+    .identity :global(p),
+    .identity :global(p:last-child) {
+      font-size: 9pt;
+      line-height: 1.2;
+      margin: 4px 0;
     }
     article {
       font-size: 10pt;
     }
-    .identity :global(h1) {
-      font-size: 34pt;
-      color: black;
-      -webkit-text-stroke: 0;
-      text-shadow: none;
-      margin: 0;
-      max-width: none;
-    }
     h2 {
-      font-size: 22pt;
+      font-size: 19pt;
+      gap: 7px;
+      margin: 10pt 0 4pt;
       border: 0;
       padding: 0;
-      margin: 14pt 0 6pt;
+    }
+    h2 span {
+      width: 22px;
     }
     section {
-      line-height: 1.35;
+      line-height: 1.28;
     }
     section + section {
       margin: 0;
@@ -427,8 +453,9 @@ const sections = blocks.map((block) => {
     }
     .details :global(h3 + p) {
       display: block;
-      padding: 0;
+      width: fit-content;
       margin: 2pt 0;
+      padding: 0 5px;
     }
     .details :global(ul) {
       margin: 5pt 0;

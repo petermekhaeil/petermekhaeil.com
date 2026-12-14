@@ -12,9 +12,13 @@ export const prerender = true;
   <div
     class="mb-5 flex flex-wrap items-center justify-between gap-3 text-sm font-medium text-gray-600 underline-offset-4 print:hidden">
     <a class="underline" href="/cv/illustrated/">View Illustrated CV →</a>
-    <a class="underline" href="/cv/Peter-Mekhaeil-CV.pdf" download
-      >Download PDF ↓</a
-    >
+    {
+      import.meta.env.PROD && (
+        <a class="underline" href="/cv/Peter-Mekhaeil-CV.pdf" download>
+          Download PDF ↓
+        </a>
+      )
+    }
   </div>
   <article class="prose prose-gray mb-16 text-gray-800">
     <Markdown content={cv} />
@@ -49,6 +53,10 @@ export const prerender = true;
     margin-top: 0;
   }
 
+  @page {
+    size: A4;
+    margin: 15mm 16mm;
+  }
   @media print {
     :global(body.max-w-2xl) {
       max-width: none;

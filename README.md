@@ -14,6 +14,10 @@
 - Analytics data is stored in a Postgres database. See the API route `./src/pages/api/page-view.ts`.
 - The OpenGraph images are statically generated using [satori](https://github.com/vercel/satori). See `./src/lib/astro-opengraph-image.ts` for implementation.
 
+## Updating the CV
+
+Edit `src/_data/cv.md` for both `/cv/` and `/cv/illustrated/`. Use level-two headings for sections and level-three headings for roles. Both downloads are generated from those pages with print styles during `pnpm build`. Check the PDFs under `.vercel/output/static/cv/` after large edits to review page breaks. The build bundles Chromium on Linux x64 and uses installed Google Chrome elsewhere.
+
 ## WebMCP
 
 The local integration in `src/integrations/webmcp` exposes two read-only browser tools:
