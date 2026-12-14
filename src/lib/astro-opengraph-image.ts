@@ -1,8 +1,12 @@
 import { readFileSync } from 'node:fs';
 import satori from 'satori';
 import sharp from 'sharp';
+import cv from '../_data/cv.md?raw';
 import { questIconIndex } from './quest-icons';
 
+const role = cv.match(/^\*\*([^|*\n]+)/m)?.[1]?.trim();
+const experience = cv.match(/\b\d+\+? years?\b/)?.[0];
+const cvCaption = [role, experience].filter(Boolean).join('  /  ');
 const pages = {
   home: [
     'PLAYER 01',
@@ -13,7 +17,7 @@ const pages = {
   cv: [
     'CV / PLAYER STATS',
     'Peter Mekhaeil',
-    'Principal Engineer  /  15+ years'
+    cvCaption && cvCaption.length < 42 ? cvCaption : 'Curriculum vitae'
   ],
   projects: ['INVENTORY', 'Projects', 'Peter Mekhaeil'],
   writing: ['QUEST LOG', 'Writing', 'Peter Mekhaeil'],

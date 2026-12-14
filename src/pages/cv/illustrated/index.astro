@@ -1,0 +1,475 @@
+---
+import cv from '../../../_data/cv.md?raw';
+import BaseLayout from '../../../layouts/base.astro';
+import Markdown from '../../../components/Markdown.astro';
+import portrait from '../../../assets/quest/peter-sprite.webp?url&inline';
+import lives from '../../../assets/quest/lives.webp?url&inline';
+import sky from '../../../assets/quest/sky.webp?url&inline';
+import icons from '../../../assets/quest/icons.webp?url&inline';
+import { slug } from '../../../slug';
+
+export const prerender = true;
+
+// Keep the contact block and section contents in the same Markdown as /cv/.
+const [intro = '', ...blocks] = cv.split(/^## /m);
+const badges: Record<string, number> = {
+  Profile: 23,
+  'Engineering Focus': 5,
+  'Professional Experience': 12,
+  'Technical Writing': 2,
+  Education: 22
+};
+const sections = blocks.map((block) => {
+  const end = block.indexOf('\n');
+  const title = block.slice(0, end).trim();
+  const icon = badges[title] ?? 3;
+  return {
+    title,
+    id: slug(title),
+    content: block.slice(end).trim(),
+    position: `${(icon % 5) * 25}% ${Math.floor(icon / 5) * 25}%`
+  };
+});
+---
+
+<BaseLayout
+  title="Illustrated CV — Peter Mekhaeil"
+  description="Peter Mekhaeil’s engineering experience, technical work and education.">
+  <article>
+    <div class="intro">
+      <img class="sky" src={sky} alt="" />
+      <div class="sheet">
+        <div class="identity">
+          <small
+            ><img src={lives} alt="" width="84" height="21" />PLAYER 01 / CV</small
+          >
+          <Markdown content={intro} />
+        </div>
+        <div class="portrait">
+          <img src={portrait} alt="" width="560" height="504" />
+        </div>
+      </div>
+    </div>
+    <div class="columns" style={`--badges:url(${icons})`}>
+      <aside aria-label="CV navigation">
+        <div class="cv-links">
+          <a class="start" href="/cv/">Professional CV</a>
+          {
+            import.meta.env.PROD && (
+              <a
+                class="download"
+                href="/cv/illustrated/Peter-Mekhaeil-Illustrated-CV.pdf"
+                download>
+                Download PDF ↓
+              </a>
+            )
+          }
+        </div>
+        <div class="menu">
+          <small>SECTIONS</small>
+          {
+            sections.map(({ title, id, position }) => (
+              <a href={`#${id}`}>
+                <span
+                  style={{
+                    backgroundPosition: position
+                  }}
+                />
+                {title}
+              </a>
+            ))
+          }
+        </div>
+      </aside>
+      <div class="details">
+        {
+          sections.map(({ title, id, content, position }) => (
+            <section id={id}>
+              <h2>
+                <span
+                  style={{
+                    backgroundPosition: position
+                  }}
+                />
+                {title}
+              </h2>
+              <Markdown content={content} />
+            </section>
+          ))
+        }
+      </div>
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .sheet,
+  .columns {
+    width: min(84%, 1080px);
+    margin: auto;
+    display: grid;
+  }
+  .sheet {
+    position: relative;
+    grid-template-columns: 1fr 22%;
+    align-items: center;
+    gap: 5%;
+    padding: 42px 0 54px;
+  }
+  .identity small {
+    font-size: 11px;
+  }
+  .identity :global(h1) {
+    font: clamp(64px, 7.6vw, 106px)/0.92 J;
+    color: #fffdf0;
+    -webkit-text-stroke: 0.052em var(--ink);
+    paint-order: stroke fill;
+    text-shadow: 0 0.048em var(--ink);
+    margin: 17px 0 20px;
+  }
+  .identity :global(p) {
+    line-height: 1.4;
+    margin: 6px 0;
+  }
+  .identity :global(p:last-child) {
+    margin-top: 16px;
+  }
+  article :global(p a) {
+    font-weight: bold;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .portrait {
+    position: relative;
+    background: var(--accent);
+    border: 4px solid;
+    border-radius: 10px;
+    box-shadow:
+      inset 0 0 0 6px var(--paper),
+      6px 7px var(--ink);
+    aspect-ratio: 1;
+    display: grid;
+    place-items: center;
+    transform: rotate(4deg);
+    margin-right: 10px;
+  }
+  .portrait img {
+    width: 100%;
+    height: auto;
+    image-rendering: auto;
+  }
+  .portrait::before,
+  .portrait::after {
+    content: '';
+    position: absolute;
+    width: 34px;
+    height: 34px;
+    background: var(--ink);
+    clip-path: polygon(
+      40% 0,
+      60% 0,
+      60% 30%,
+      70% 30%,
+      70% 40%,
+      100% 40%,
+      100% 60%,
+      70% 60%,
+      70% 70%,
+      60% 70%,
+      60% 100%,
+      40% 100%,
+      40% 70%,
+      30% 70%,
+      30% 60%,
+      0 60%,
+      0 40%,
+      30% 40%,
+      30% 30%,
+      40% 30%
+    );
+    left: -38px;
+    top: 10%;
+  }
+  .portrait::after {
+    left: auto;
+    top: auto;
+    bottom: 8%;
+    right: -28px;
+    width: 20px;
+    height: 20px;
+  }
+  .columns {
+    grid-template-columns: 260px 1fr;
+    gap: 6%;
+    padding: 44px 0 80px;
+    align-items: start;
+  }
+  aside {
+    position: sticky;
+    top: 28px;
+  }
+  .start {
+    display: block;
+    text-align: center;
+    padding: 10px;
+    font-size: 28px;
+  }
+  .cv-links {
+    display: grid;
+    gap: 18px;
+    text-align: center;
+  }
+  .download {
+    font-weight: bold;
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  .menu {
+    margin-top: 32px;
+  }
+  .menu small {
+    font-size: 10px;
+    margin: 0 0 10px;
+  }
+  .menu a {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    border-bottom: 2px dashed #211b3933;
+    padding: 13px 0;
+    font-size: 17px;
+    font-weight: bold;
+  }
+  .menu a:hover {
+    text-decoration: underline;
+    text-underline-offset: 4px;
+  }
+  span {
+    display: inline-block;
+    width: 1.45em;
+    aspect-ratio: 1;
+    flex: none;
+    background-image: var(--badges);
+    background-size: 500% 500%;
+    image-rendering: pixelated;
+  }
+  section {
+    scroll-margin-top: 32px;
+    line-height: 1.6;
+  }
+  section + section {
+    margin-top: 42px;
+  }
+  h2 {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font: 46px/0.97 J;
+    padding-bottom: 12px;
+    border-bottom: 3px solid;
+    margin-bottom: 18px;
+  }
+  h2 span {
+    width: 36px;
+  }
+  .details :global(h3) {
+    font-size: 1.2em;
+    line-height: 1.3;
+    margin-top: 24px;
+    font-weight: bold;
+  }
+  .details :global(h3:not(:first-child)) {
+    border-top: 2px dashed #211b3933;
+    padding-top: 24px;
+  }
+  .details :global(h3 + p) {
+    display: inline-block;
+    background: #ffeb99;
+    padding: 2px 9px;
+    margin: 9px 0 2px;
+    font-size: 0.9em;
+  }
+  .details :global(ul) {
+    list-style: square;
+    margin: 12px 0 18px;
+    padding-left: 1.2em;
+  }
+  .details :global(li + li) {
+    margin-top: 9px;
+  }
+  @media screen and (max-width: 950px) {
+    .columns {
+      display: block;
+      padding: 25px 0 50px;
+    }
+    aside {
+      position: static;
+      margin-bottom: 32px;
+    }
+    .cv-links {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 16px 24px;
+    }
+    .start {
+      width: fit-content;
+      font-size: 24px;
+      padding: 8px 16px;
+    }
+    .menu {
+      display: none;
+    }
+    .sheet {
+      padding: 30px 0 36px;
+    }
+    .identity :global(h1) {
+      font-size: clamp(48px, 8vw, 72px);
+    }
+    article {
+      font-size: 16px;
+    }
+    h2 {
+      font-size: 38px;
+    }
+  }
+  @media screen and (min-width: 521px) and (max-width: 750px) {
+    .identity small {
+      justify-content: flex-start;
+    }
+    .portrait::before,
+    .portrait::after {
+      display: none;
+    }
+  }
+  @media screen and (max-width: 520px) {
+    .sheet {
+      display: block;
+    }
+    .identity small {
+      font-size: 9px;
+      gap: 10px;
+      justify-content: flex-start;
+    }
+    .identity small img {
+      width: 56px;
+    }
+    .identity :global(h1) {
+      max-width: min(65%, 4em);
+      font-size: clamp(46px, 11vw, 70px);
+      margin: 20px 0;
+    }
+    .portrait {
+      position: absolute;
+      right: 0;
+      top: 58px;
+      width: 28%;
+      margin: 0;
+      border-width: 3px;
+      box-shadow:
+        inset 0 0 0 3px var(--paper),
+        3px 4px var(--ink);
+    }
+    .portrait::after,
+    .portrait::before {
+      display: none;
+    }
+    h2 {
+      font-size: 34px;
+    }
+  }
+  @page {
+    size: A4;
+    margin: 13mm 15mm;
+  }
+  @media print {
+    :global(header),
+    :global(footer),
+    aside,
+    small,
+    .portrait::before,
+    .portrait::after {
+      display: none;
+    }
+    :global(body) {
+      print-color-adjust: exact;
+    }
+    .sheet,
+    .columns {
+      width: 100%;
+      padding: 0;
+    }
+    .columns {
+      display: block;
+    }
+    .intro {
+      border: 2px solid;
+    }
+    .sheet {
+      grid-template-columns: 1fr 16%;
+      padding: 12px 16px;
+      gap: 4%;
+    }
+    .portrait {
+      box-shadow:
+        3px 3px var(--ink),
+        inset 0 0 0 3px var(--paper);
+      border-width: 2px;
+    }
+    .identity :global(h1) {
+      font-size: 33pt;
+      margin: 0;
+    }
+    .identity :global(p),
+    .identity :global(p:last-child) {
+      font-size: 9pt;
+      line-height: 1.2;
+      margin: 4px 0;
+    }
+    article {
+      font-size: 10pt;
+    }
+    h2 {
+      font-size: 19pt;
+      gap: 7px;
+      margin: 10pt 0 4pt;
+      border: 0;
+      padding: 0;
+    }
+    h2 span {
+      width: 22px;
+    }
+    section {
+      line-height: 1.28;
+    }
+    section + section {
+      margin: 0;
+    }
+    .details :global(h3) {
+      margin-top: 10pt;
+    }
+    .details :global(h3:not(:first-child)) {
+      padding-top: 8pt;
+    }
+    .details :global(h3 + p) {
+      display: block;
+      width: fit-content;
+      margin: 2pt 0;
+      padding: 0 5px;
+    }
+    .details :global(ul) {
+      margin: 5pt 0;
+    }
+    .details :global(li + li) {
+      margin-top: 3pt;
+    }
+    h2,
+    .details :global(h3),
+    .details :global(h3 + p) {
+      break-after: avoid;
+    }
+    .details :global(li) {
+      break-inside: avoid;
+    }
+  }
+</style>
