@@ -1,6 +1,6 @@
 # Peter Mekhaeil
 
-**Software Engineer | Co-Founder, IPXos | Enterprise Integration · Front-End Architecture · Developer Tooling**
+**Software Engineer | Co-Founder, IPXos | Coding Agents · Enterprise Integration · Developer Tooling**
 
 Singapore | Open to full-time, contract and fractional roles, Singapore-based or remote
 
@@ -8,12 +8,12 @@ Singapore | Open to full-time, contract and fractional roles, Singapore-based or
 
 ## Profile
 
-Software engineer with 15 years of experience delivering web products and developer platforms inside large regulated companies in telecom, private banking and insurance, across Sydney and Singapore. Has worked with product, back-end, infrastructure and security teams to ship integrations, led engineering teams of up to 25, and driven adoption of shared platforms across internal teams and vendors. Co-founder of IPXos, building a core system for life and health insurers.
+Software engineer with 15 years of experience delivering web products and developer platforms inside large regulated companies in telecom, private banking and insurance, across Sydney and Singapore. Has worked with product, back-end, infrastructure and security teams to ship integrations, led engineering teams of up to 25, and driven adoption of shared platforms across internal teams and vendors. Co-founder of IPXos, building a core system for life and health insurers, where he brought coding agents into how the team builds and demos the product to customers and investors.
 
 ## Engineering Focus
 
 - **Enterprise delivery:** Production applications and integrations for banks, insurers and telecoms, working with business, architecture, security and vendor teams.
-- **Platforms and tooling adoption:** Design systems, front-end architecture and release workflows adopted across teams and vendors.
+- **Developer adoption:** Rolling out tools, platforms and workflows that engineering teams and vendors actually use, from design systems and release workflows to coding agents.
 - **Front-end systems:** Architecture and modernisation of large-scale web and mobile applications.
 
 ## Applied AI
@@ -27,7 +27,8 @@ Builds AI into insurance products and into how engineering teams work. At IPXos,
 **Jul 2026 - Present**
 
 - Building a new core system for life and health insurers, with one platform and one data model from product through to claims.
-- Lead the front end and integrations, covering applications, APIs, AI features and developer tooling.
+- Lead the front end and integrations in TypeScript, covering applications, APIs, AI features and developer tooling.
+- Demo the product to insurers, partners and investors, and turn their feedback into what the team builds next.
 - Led the build of Sona, IPXos's AI assistant, and built the first version before the wider team joined. It runs across every IPXos app and in ChatGPT and Claude through MCP, and answers from live insurance records while rules, not the model, decide pricing and payments. Built the ChatGPT connector, guardrails and evals.
 - Set up how the team builds with coding agents: agent rules in the repo, custom lint rules, CI checks, an automated review on every pull request, and evals on AI changes. Every merge deploys to dev, about 330 times a week across a team of eight founders.
 
