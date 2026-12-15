@@ -1,80 +1,98 @@
 # Peter Mekhaeil
 
-**Principal Engineer | Front-End Architecture · Product Engineering · Developer Tooling**
+**Software Engineer | Co-Founder, IPXos | Enterprise integration, agent workflows and front-end architecture**
 
-Singapore | Open to Singapore-based and remote roles
+Singapore | Open to full-time, contract and fractional roles
 
 [LinkedIn](https://www.linkedin.com/in/petermekhaeil/) · [GitHub](https://github.com/petermekhaeil) · [petermekhaeil.com](https://www.petermekhaeil.com)
 
 ## Profile
 
-Software engineer with 15+ years of experience building large-scale web products, front-end platforms and developer tools. Strong background in React, front-end architecture, design systems and web performance, with experience spanning hands-on delivery and regional engineering leadership. Currently focused on hands-on product development, including independent projects using LLMs and agentic workflows.
+Software engineer with 15 years of experience across Sydney and Singapore. Built and integrated software at large, regulated companies in telecoms, private banking and insurance. Co-founder of IPXos, building a core system for life and health insurers. Uses coding agents daily.
 
 ## Engineering Focus
 
-- **Front-end systems:** Architecture and modernisation of large-scale web applications and shared platforms.
-- **Product engineering:** End-to-end delivery of customer-facing products across web and mobile.
-- **Design systems:** Component architecture, engineering standards and adoption across teams and vendors.
-- **Performance at scale:** Web performance, rendering strategies and front-end efficiency for high-traffic products.
-- **Developer experience:** Build, test and release workflows, monorepos and continuous delivery.
-- **Applied AI:** LLM-powered product development and agentic workflows.
+- **Enterprise integration** — APIs, legacy billing platforms and multi-channel trading systems.
+- **Front-end architecture** — Shared web and mobile applications, design systems and web performance.
 
-**Selected technologies:** TypeScript, JavaScript, React, Next.js, TanStack, Playwright, GitHub Actions, AWS, Cloudflare, Vercel, Docker and Sentry.
+## AI Engineering
+
+- Direct coding agents, review their changes and ship the code.
+- Merged [number] agent-assisted pull requests, saving [time saved].
+- Built agent workflows for [workflow] and MCP integrations with [systems].
+- **cvAI.app** — Built a résumé and cover letter generator using GPT-4 with Vision and SvelteKit.
+
+**Other product work** — The Coached mobile app provides personalised training plans for runners, triathletes and HYROX athletes. Human coaches adjust the plans as athletes progress.
 
 ## Professional Experience
 
-### Prudential, Singapore - Head of Front-End Engineering
+### IPXos, Singapore - Co-Founder
+
+**Jul 2026 - Present**
+
+- Lead front-end development and integrations for a core insurance system with one data model from product through to claims.
+- Build applications and APIs. [Integration shipped] connects [number] systems.
+- Develop AI features and developer tools. [Feature shipped and measured outcome]
+
+### Prudential plc, Singapore - Head of Frontend Engineering
 
 **Apr 2024 - Jun 2026**
 
-- Led a 25-engineer front-end discipline across Singapore, Shenzhen and Bangalore within a global engineering function supporting applications used across 22 local business units.
-- Owned front-end architecture and delivery for a self-service Consumer App covering policy management, claims and payments. Introduced a shared Flutter architecture for web and mobile, launched across four local business units as the first stage of a wider rollout.
-- Set front-end technology direction for the product roadmap, making architecture decisions, reviewing designs and code, and aligning delivery with product, back-end, infrastructure and security teams.
+- Led 25 front-end engineers across Singapore, Shenzhen and Bangalore.
+- Introduced a shared Flutter architecture for web and mobile, now live in four of 22 business units.
+- Owned front-end delivery for a self-service app covering policy management, claims and payments.
+- Worked with product, back-end, infrastructure and security teams on rollout. [Delivery metric]
 
-### Credit Suisse, Singapore - Vice President (Software Engineer)
+### Credit Suisse, Singapore - Vice President
 
 **Nov 2020 - Mar 2024**
 
-- Led hands-on development of private-banking applications used by financial advisers and wealth-management teams across Australia, Hong Kong, Japan and Singapore.
-- Designed and built an order and execution management system for equities, funds, fixed income and options, supporting multiple internal and external trading channels.
-- Set front-end architecture and development practices while continuing to write production code.
-- Designed and delivered a 10-week internship development programme and mentored university students through INSPIRE Women in Technology.
+- Designed and built an order and execution management system for equities, funds, fixed income and options across several internal and external trading channels.
+- Led development of private banking applications for [number] advisers and wealth management professionals in Australia, Hong Kong, Japan and Singapore.
+- Set front-end architecture and development practices while writing production code.
 
 ### Singtel, Singapore - Lead Software Engineer
 
-**Sep 2017 - Nov 2020**
+**Jan 2020 - Nov 2020**
 
-_Promoted from Staff Software Engineer and Senior Software Engineer_
+- Set front-end development standards across the web engineering chapter and coached engineers.
 
-- Architected and led hands-on development of Singtel's redesigned online shop, delivering it in 18 weeks using Gatsby, AEM and AWS.
-- Used static generation to handle peak demand during major iPhone launches while reducing load on back-end APIs. The resulting product became Singtel's primary online storefront and remains in use today.
-- Defined the vision and led engineering for Singtel's Design Language System, establishing how internal teams and vendors built, reused and deployed branded UI components.
-- Set front-end development standards across the engineering chapter and coached engineers on technical and career development.
+### Singtel, Singapore - Staff Software Engineer
 
-### Optus, Australia - Senior Application Architect
+**Oct 2018 - Jan 2020**
 
-**2016 - 2017**
+- Architected and shipped Singtel’s redesigned online shop in 18 weeks with Gatsby, AEM and AWS.
+- Delivered 80% faster page loads than the previous site. The shop remains Singtel’s main online store.
+- Used static generation to handle iPhone launch traffic and reduce load on back-end APIs.
 
-- Helped define integrations between the Singtel and Optus digital billing platforms, working with architecture teams in Singapore and Sydney.
+### Singtel, Singapore - Senior Software Engineer
 
-### News Corp Australia - Senior Software Engineer
+**Sep 2017 - Sep 2018**
 
-**2015 - 2016**
+- Led engineering for the Design Language System used by internal teams and vendors to build, reuse and deploy branded UI components.
 
-- Led development and rollout of a custom Brightcove video player across News Corp Australia's national, regional and metropolitan websites.
-- Contributed to front-end architecture, launched the engineering organisation's first open-source project and introduced A/B testing for platform decisions.
+### Optus, Sydney - Senior Application Architect
 
-### Optus, Australia - Front-End Developer
+**Oct 2016 - Sep 2017**
 
-**2010 - 2015**
+- Worked with architects in Sydney and Singapore to define how the legacy Singtel and Optus billing platforms would exchange [data] for [billing workflow]. [Result]
 
-- Delivered Optus's first mobile-first website in 2013.
-- Helped establish and train a 15-person offshore development team.
+### News Corp Australia, Sydney - Senior Software Engineer
+
+**Mar 2015 - Jun 2016**
+
+- Led the rollout of a custom Brightcove video player across national, regional and metro websites.
+
+### Optus, Sydney - Frontend Developer
+
+**Aug 2010 - Mar 2015**
+
+- Delivered Optus’s first mobile-first website in 2013 and helped train a 15-person offshore team.
 
 ## Technical Writing
 
-Technical articles on web engineering, performance and development practices at [petermekhaeil.com](https://www.petermekhaeil.com).
+Writes about software engineering at [petermekhaeil.com](https://www.petermekhaeil.com).
 
 ## Education
 
-**Bachelor of Computer Science**, University of Wollongong, Australia
+**Bachelor of Computer Science**, University of Wollongong, Australia, 2006 - 2009
