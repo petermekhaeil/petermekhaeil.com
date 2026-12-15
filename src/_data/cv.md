@@ -28,7 +28,8 @@ Software engineer with 15 years of experience building and integrating software 
 - Built the ChatGPT connector, safety checks and evals for Sona. Pricing and payments follow fixed business rules.
 - Wrote shared instructions for coding agents and added custom lint rules and CI checks.
 - Built a verification and feedback loop into the SDLC. Automated reviews flag issues on every pull request, and evals check changes to AI features.
-- Every merge deploys automatically to the dev environment.
+- Every merge deploys automatically to dev. Each release is versioned and deployed across all environments as it’s promoted.
+- Coding agents can use monitoring data and traces from observability tools to verify changes after deployment.
 
 ### Prudential, Singapore - Head of Front-End Engineering
 
