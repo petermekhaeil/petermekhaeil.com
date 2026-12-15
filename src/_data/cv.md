@@ -8,13 +8,13 @@ Singapore | Open to full-time, contract and fractional roles, Singapore-based or
 
 ## Profile
 
-Software engineer with 15 years of experience building and integrating software across insurance, private banking and telecoms in Singapore and Australia. Led engineering teams of up to 25. Co-founder of IPXos, building an AI-native core platform for life and health insurers, leading application engineering, integrations and the adoption of AI across the product and software development lifecycle.
+Software engineer with 15 years of experience building and integrating software across insurance, private banking and telecoms in Singapore and Australia. Led engineering teams of up to 25. Co-founded IPXos to build a core platform for life and health insurers. Leads application engineering and integrations at IPXos and defines how the team uses coding agents across the SDLC.
 
 ## Engineering Expertise
 
-- **Developer adoption** — Introduced fellow founders to coding agents, reusable skills and workflows for software development and review.
-- **AI integration** — Build AI capabilities into enterprise applications, connecting models to live business data through APIs and MCP, with guardrails, evaluations and deterministic business rules.
-- **Customer engagement** — Demonstrate the platform to insurers, partners and investors and use their feedback to prioritise product changes.
+- **Coding agents and developer adoption** — Design and roll out workflows that help engineers use coding agents to write, review and verify changes.
+- **AI integration** — Connect AI assistants to live business data through APIs and MCP. Use evals to check answers and business rules to limit actions.
+- **Customer engagement** — Show the platform to insurers, partners and investors and use their feedback to decide what to build next.
 - **Enterprise delivery** — Rolled out shared web and mobile architecture across four insurance business units and led development of a design system adopted by internal teams and vendors.
 
 ## Professional Experience
@@ -23,11 +23,13 @@ Software engineer with 15 years of experience building and integrating software 
 
 **Jul 2026 - Present**
 
-- Lead front-end engineering, API integrations and developer tooling in TypeScript for a core system serving life and health insurers.
-- Led development of Sona, an assistant that answers questions using live insurance records across all IPXos applications and in ChatGPT and Claude through the Model Context Protocol (MCP).
-- Built the ChatGPT connector, guardrails and evaluations. Kept pricing and payment decisions in deterministic business rules.
-- Integrated coding agents into the team’s software development lifecycle with repository instructions, custom lint rules and CI checks.
-- Set up automated review on every pull request, evaluations for AI changes and deployment to the development environment on every merge.
+- Lead front-end engineering, API integrations and developer tooling in TypeScript.
+- Led development of Sona, which answers questions using live insurance records in every IPXos app and in ChatGPT and Claude via MCP.
+- Built the ChatGPT connector, safety checks and evals. Fixed rules govern pricing and payments.
+- Designed and rolled out coding agent workflows across the engineering team, from writing code to verifying deployments.
+- Built reusable agent skills and wrote repository instructions. Added guardrails with custom lint rules, CI checks and automated reviews on every pull request.
+- Every merge deploys to dev automatically. Each versioned release deploys across all environments as it’s promoted.
+- Built a verification and feedback loop that lets agents check changes using evals, monitoring and distributed tracing for API requests and AI calls.
 
 ### Prudential, Singapore - Head of Front-End Engineering
 
@@ -82,6 +84,8 @@ _Lead Software Engineer (Jan 2020 - Nov 2020), Staff Software Engineer (Oct 2018
 - [Building a small coding agent](https://www.petermekhaeil.com/building-a-small-coding-agent/) — Tool calls, context management and token usage.
 - [Building my personal AI assistant](https://www.petermekhaeil.com/building-my-personal-ai-assistant/) — Persistent memory, integrations and isolated execution.
 - [AI Native Documentation](https://www.petermekhaeil.com/ai-native-documentation/) — Making technical documentation accessible to AI agents.
+
+[View all articles at petermekhaeil.com](https://www.petermekhaeil.com/writing/)
 
 ## Education
 
