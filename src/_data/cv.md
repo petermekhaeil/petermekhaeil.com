@@ -8,12 +8,12 @@ Singapore | Open to full-time, contract and fractional roles, Singapore-based or
 
 ## Profile
 
-Software engineer with 15 years of experience building and integrating software across insurance, private banking and telecoms in Singapore and Australia. Led engineering teams of up to 25. Co-founded IPXos to build a core platform for life and health insurers. Leads application development and integrations at IPXos and introduced coding agents to the founding team.
+Software engineer with 15 years of experience building and integrating software across insurance, private banking and telecoms in Singapore and Australia. Led engineering teams of up to 25. Co-founded IPXos to build a core platform for life and health insurers. Leads application engineering and integrations at IPXos and defines how the team uses coding agents across the SDLC.
 
 ## Engineering Expertise
 
-- **Developer adoption** — Showed fellow founders how to use coding agents, reusable skills and workflows to write and review code.
-- **AI integration** — Connect AI assistants to live business data through APIs and MCP. Use evals to check their answers and business rules to control what they can do.
+- **Coding agents and developer adoption** — Design and roll out workflows that help engineers use coding agents to write, review and verify changes.
+- **AI integration** — Connect AI assistants to live business data through APIs and MCP. Use evals to check answers and business rules to limit actions.
 - **Customer engagement** — Show the platform to insurers, partners and investors and use their feedback to decide what to build next.
 - **Enterprise delivery** — Rolled out shared web and mobile architecture across four insurance business units and led development of a design system adopted by internal teams and vendors.
 
@@ -26,10 +26,10 @@ Software engineer with 15 years of experience building and integrating software 
 - Lead front-end engineering, API integrations and developer tooling in TypeScript.
 - Led development of Sona, which answers questions using live insurance records in every IPXos app and in ChatGPT and Claude via MCP.
 - Built the ChatGPT connector, safety checks and evals. Fixed rules govern pricing and payments.
-- Wrote shared instructions for coding agents and added custom lint rules and CI checks.
-- Built a verification and feedback loop into the SDLC. Automated reviews flag issues on every pull request, and evals check changes to AI features.
-- Every merge deploys automatically to dev. Each release is versioned and deployed across all environments as it’s promoted.
-- Agents can verify deployments using monitoring data and traces from observability tools.
+- Designed and rolled out coding agent workflows across the engineering team, from writing code to verifying deployments.
+- Built reusable agent skills and wrote repository instructions. Added guardrails with custom lint rules, CI checks and automated reviews on every pull request.
+- Every merge deploys to dev automatically. Each versioned release deploys across all environments as it’s promoted.
+- Built a verification and feedback loop that lets agents check changes using evals, monitoring and distributed tracing for API requests and AI calls.
 
 ### Prudential, Singapore - Head of Front-End Engineering
 
