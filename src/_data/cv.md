@@ -23,13 +23,13 @@ Software engineer with 15 years of experience building and integrating software 
 
 **Jul 2026 - Present**
 
-- Lead front-end engineering, API integrations and developer tooling in TypeScript for a core system serving life and health insurers.
+- Lead front-end engineering, API integrations and developer tooling in TypeScript.
 - Led development of Sona, which answers questions using live insurance records in every IPXos app and in ChatGPT and Claude via MCP.
-- Built the ChatGPT connector, safety checks and evals for Sona. Pricing and payments follow fixed business rules.
+- Built the ChatGPT connector, safety checks and evals. Fixed rules govern pricing and payments.
 - Wrote shared instructions for coding agents and added custom lint rules and CI checks.
 - Built a verification and feedback loop into the SDLC. Automated reviews flag issues on every pull request, and evals check changes to AI features.
 - Every merge deploys automatically to dev. Each release is versioned and deployed across all environments as it’s promoted.
-- Coding agents can use monitoring data and traces from observability tools to verify changes after deployment.
+- Agents can verify deployments using monitoring data and traces from observability tools.
 
 ### Prudential, Singapore - Head of Front-End Engineering
 
