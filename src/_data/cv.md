@@ -85,6 +85,8 @@ _Lead Software Engineer (Jan 2020 - Nov 2020), Staff Software Engineer (Oct 2018
 - [Building my personal AI assistant](https://www.petermekhaeil.com/building-my-personal-ai-assistant/) — Persistent memory, integrations and isolated execution.
 - [AI Native Documentation](https://www.petermekhaeil.com/ai-native-documentation/) — Making technical documentation accessible to AI agents.
 
+[View all articles at petermekhaeil.com](https://www.petermekhaeil.com/writing/)
+
 ## Education
 
 **Bachelor of Computer Science**, University of Wollongong, Australia
