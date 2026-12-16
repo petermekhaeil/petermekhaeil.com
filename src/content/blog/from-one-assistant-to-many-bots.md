@@ -14,7 +14,7 @@ The challenge with one assistant is it was one chat with one memory store. All m
 
 I now have a bot per job, each with its own rules and memory:
 
-![One assistant, then a team](/images/uploads/peter-bots.png)
+![One assistant, then a team](/images/uploads/peter-bots-transparent.png)
 
 Each bot has its own computer in the cloud, with a browser and a shell. That was the eye-opener for me, and it's why I've moved a lot of my coding to cloud agents too.
 
@@ -24,7 +24,7 @@ Grok Bot wakes up on events, it's always on. An example is my Claims bot that re
 
 If you already track your workouts, training is a good way to break into this. My training bot pulls a few sources into one place. It reads my Garmin watch, my Strava activities, my Oura data, and my training plan from TrueCoach and Coached through APIs. Every day it checks what I did against the plan and sends me a check-in.
 
-![Training sources feeding one bot](/images/uploads/peter-training.png)
+![Training sources feeding one bot](/images/uploads/peter-training-row.png)
 
 ![What my daily check-in looks like.](/images/uploads/training-daily-shareable.png)
 
