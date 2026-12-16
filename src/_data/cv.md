@@ -1,6 +1,6 @@
 # Peter Mekhaeil
 
-**Software Engineer | Co-Founder, IPXos | Coding Agents · Enterprise Integration · Developer Tooling**
+**Software Engineer | Co-Founder, IPXos | Applied AI · Coding Agents · Enterprise Integration**
 
 Singapore | Open to full-time, contract and fractional roles, Singapore-based or remote
 
@@ -8,14 +8,14 @@ Singapore | Open to full-time, contract and fractional roles, Singapore-based or
 
 ## Profile
 
-Software engineer with 15 years of experience building and integrating software across insurance, private banking and telecoms in Singapore and Australia. Led engineering teams of up to 25. Co-founded IPXos to build a core platform for life and health insurers. Leads application engineering and integrations at IPXos and defines how the team uses coding agents across the SDLC.
+Software engineer with 15 years of experience across insurance, private banking and telecoms in Singapore and Australia. Co-founded IPXos to build a core platform for life and health insurers. Leads application engineering, integrations and the use of coding agents across the SDLC. Previously led teams of up to 25 engineers across Asia.
 
 ## Engineering Expertise
 
-- **Coding agents and developer adoption** — Design and roll out workflows that help engineers use coding agents to write, review and verify changes.
-- **AI integration** — Connect AI assistants to live business data through APIs and MCP. Use evals to check answers and business rules to limit actions.
-- **Customer engagement** — Show the platform to insurers, partners and investors and use their feedback to decide what to build next.
-- **Enterprise delivery** — Rolled out shared web and mobile architecture across four insurance business units and led development of a design system adopted by internal teams and vendors.
+- **Applied AI** — Connect agents to live business data through APIs and MCP.
+- **Coding agents** — Build reusable skills and workflows for coding, review and verification.
+- **Production reliability** — Use monitoring, distributed tracing and evals to detect anomalies.
+- **Customer engagement** — Demo the platform to insurers and partners and use their feedback to set product priorities.
 
 ## Professional Experience
 
@@ -23,13 +23,13 @@ Software engineer with 15 years of experience building and integrating software 
 
 **Jul 2026 - Present**
 
-- Lead front-end engineering, API integrations and developer tooling in TypeScript.
-- Led development of Sona, which answers questions using live insurance records in every IPXos app and in ChatGPT and Claude via MCP.
-- Built the ChatGPT connector, safety checks and evals. Fixed rules govern pricing and payments.
-- Designed and rolled out coding agent workflows across the engineering team, from writing code to verifying deployments.
-- Built reusable agent skills and wrote repository instructions. Added guardrails with custom lint rules, CI checks and automated reviews on every pull request.
-- Every merge deploys to dev automatically. Each versioned release deploys across all environments as it’s promoted.
-- Built a verification and feedback loop that lets agents check changes using evals, monitoring and distributed tracing for API requests and AI calls.
+- Lead application engineering in TypeScript and own cross-platform integrations, including authentication for users and agents, databases, infrastructure as code on AWS and GCP, and CI/CD pipelines.
+- Built the foundations for Sona, the AI agents that answer questions using live insurance records across all IPXos apps and in ChatGPT and Claude via MCP.
+- Built the ChatGPT connector, safety checks and evals. Business rules govern pricing and payments.
+- Detected anomalies in Sona using traces and evals. Track token costs and latency, and switch models through an AI gateway only after they pass quality and performance evals.
+- Designed and rolled out coding agent workflows across the engineering team. Built reusable skills, repository instructions, custom lint rules and automated checks on every pull request.
+- Every merge deploys to dev. Each versioned release deploys across all environments as it’s promoted.
+- Built a feedback loop so agents can verify changes with evals, monitoring and distributed tracing for API requests and AI calls.
 
 ### Prudential, Singapore - Head of Front-End Engineering
 
