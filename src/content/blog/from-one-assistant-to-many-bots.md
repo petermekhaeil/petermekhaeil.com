@@ -6,9 +6,7 @@ tags:
   - ai
 ---
 
-In June I wrote about my personal assistant [Tatl](https://petermekhaeil.com/building-my-personal-ai-assistant/). It was built using open source tools running on my homelab and it read my emails, calendar, and pulled in my fitness training data.
-
-Six months later, I am now running many Grok Bots.
+In June I wrote about my personal assistant [Tatl](https://petermekhaeil.com/building-my-personal-ai-assistant/). It was built using open source tools running on my homelab and it read my emails, calendar, and pulled in my fitness training data. Six months later, I am now running many Grok Bots.
 
 The challenge with one assistant is it was one chat with one memory store. All messages were coming through one chat. So I was getting inbox notifications mixed in with fitness training data. Now each bot has its own chat, so inbox stuff and training stuff never land in the same place.
 
