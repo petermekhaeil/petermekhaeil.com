@@ -1,7 +1,5 @@
 import { neon } from '@neondatabase/serverless';
 
-const sql = neon(import.meta.env.DATABASE_URL);
-
 // Validation constants
 const MAX_PATH_LENGTH = 2048;
 const MAX_REFERRER_LENGTH = 2048;
@@ -78,6 +76,7 @@ export async function trackPageView(
 
   const referrer = sanitizeReferrer(params.referrer);
   const city = sanitizeCity(params.city);
+  const sql = neon(import.meta.env.DATABASE_URL);
 
   await sql(
     'INSERT INTO analytics(date, path, referrer, flag, country, city, bot_name) VALUES($1, $2, $3, $4, $5, $6, $7)',
