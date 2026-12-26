@@ -1,0 +1,241 @@
+---
+import BaseLayout from '../../../layouts/base.astro';
+import Duck from '../../../components/PondDuck.astro';
+import sky from '../../../assets/quest/sky.webp?url&inline';
+export const prerender = true;
+---
+<BaseLayout title="2048 — Peter Mekhaeil" description="Play 2048 at the duck pond. Merge tiles, collect stars and beat your best score.">
+  <section class="lake" aria-labelledby="title">
+    <img class="sky" src={sky} alt="" />
+    <div class="play">
+      <div class="intro-game">
+        <a href="/games/" aria-label="Back to games">← Games</a>
+        <div class="heading">
+          <h1 id="title">2048</h1>
+          <div id="duck"><Duck /></div>
+        </div>
+        <p>Slide matching tiles together to reach <strong>2048</strong>.</p>
+        <p class="bonus"><span aria-hidden="true">★</span> Merge on the star to collect it for the duck.</p>
+      </div>
+      <div class="console">
+        <div class="stats">
+          <div>Score <b id="score">0</b></div>
+          <div>Best <b id="best">0</b></div>
+          <div>Stars <b id="stars">0</b></div>
+        </div>
+        <div class="frame">
+          <div id="board" role="group" aria-label="2048 puzzle" aria-describedby="help" tabindex="0">
+            {Array.from({length:16}, () => <div class="cell"></div>)}
+          </div>
+          <div id="panel" role="group" aria-labelledby="message" hidden>
+            <h2 id="message"></h2>
+            <button class="start" id="accept"></button>
+            <button id="cancel">Cancel</button>
+          </div>
+        </div>
+        <div class="buttons">
+          <button id="undo" disabled>↶ Undo</button>
+          <button id="reset" aria-label="New game">New game</button>
+        </div>
+        <noscript>Enable JavaScript to play.</noscript>
+      </div>
+      <div class="controls">
+        <p id="help">Swipe or use the arrow keys to move.</p>
+        <div class="arrows">
+          {['left','up','down','right'].map((dir,i) =>
+            <button data-dir={dir} aria-label={'Move ' + dir}>{['←','↑','↓','→'][i]}</button>
+          )}
+        </div>
+      </div>
+      <div class="sr" role="status" id="report"></div>
+    </div>
+  </section>
+</BaseLayout>
+<script>
+  import '../../../games/pond.mjs';
+</script>
+<style>
+  .lake {
+    background: linear-gradient(#74bcff,#c6efff 85%,#9fe3ff);
+    position: relative;
+    isolation: isolate;
+  }
+  .sky { inset: 0; width: 100%; z-index: -1; object-fit: cover; }
+  .play {
+    position: relative;
+    display: grid;
+    grid-template-columns: 1fr min(46vw, 460px, 60svh);
+    grid-template-rows: auto auto;
+    column-gap: 7%;
+    max-width: 960px;
+    width: 90%;
+    margin: auto;
+    padding: clamp(32px,6vh,70px) 0;
+    min-height: calc(100svh - 78px);
+    align-content: center;
+  }
+  .intro-game { align-self: end; }
+  .intro-game a { font-weight: bold; }
+  .intro-game a:hover { text-decoration: underline; }
+  .heading { display:flex; align-items: end; gap: 6%; margin: 24px 0; }
+  h1 {
+    font: clamp(90px,11vw,136px)/.74 J;
+    letter-spacing: -.02em;
+    margin: 0;
+    color: #fffdf0;
+    -webkit-text-stroke: .052em var(--ink);
+    paint-order: stroke fill;
+    text-shadow: 0 .05em var(--ink);
+  }
+  #duck { width: 25%; max-width: 108px; }
+  p { max-width: 33ch; line-height: 1.4; margin: 10px 0; }
+  .bonus { display: flex; align-items: center; gap: 12px; font-weight: bold; }
+  .bonus span { font: 36px/1 sans-serif; color: var(--accent); -webkit-text-stroke: 2px var(--ink); }
+  .console { width: 100%; grid-area: 1 / 2 / 3 / 3; align-self: center; min-width: 0; container-type: inline-size; }
+  .stats,.buttons,.arrows { display: flex; gap: 10px; }
+  .stats { margin-bottom: 12px; text-align: center; }
+  .stats div {
+    flex: 1; font: clamp(9px,2.6cqw,12px) P;
+    text-transform: uppercase;
+    padding: 10px 0 5px;
+    background: var(--ink);
+    color: var(--paper);
+    border-radius: 7px;
+  }
+  .stats b { display: block; font: clamp(24px,8cqw,38px)/1 J; margin-top: 4px; color: var(--accent); }
+  .frame { position: relative; }
+  #board {
+    display: grid; grid-template-columns: repeat(4,1fr); grid-template-rows: repeat(4,1fr);
+    gap: 1.65cqw; padding: 2.2cqw; aspect-ratio: 1;
+    background: var(--ink); border-radius: 12px;
+    box-shadow: 0 6px #110d25;
+    touch-action: none; user-select: none; -webkit-user-select: none;
+  }
+  .cell { position: relative; background: #464566; border-radius: 1.3cqw; }
+  .cell :global(.tile) {
+    position: absolute; inset: 0; display: grid; place-items: center;
+    font: var(--size)/1 J; letter-spacing: -.025em;
+    background: var(--fill); border-radius: inherit;
+    box-shadow: inset 0 1cqw #ffffff60, inset 0 -1.55cqw #211b392d;
+    padding-bottom: .7cqw;
+  }
+  .cell:global(.target)::after {
+    content: '★'; position: absolute; right: -.9cqw; top: -1.4cqw;
+    font: 5.5cqw/1 sans-serif; color: var(--accent);
+    -webkit-text-stroke: 1.1cqw var(--ink); paint-order: stroke fill;
+    z-index: 2;
+  }
+  .buttons { margin-top: 18px; }
+  button:not(.start) {
+    font: 25px/1 J; background: var(--paper);
+    border-radius: 6px; border: 3px solid var(--ink); box-shadow: 0 3px var(--ink);
+    min-height: 44px; padding: 4px 10px; touch-action: manipulation;
+  }
+  .buttons button { flex: 1; }
+  #reset { background: var(--accent); }
+  button:disabled { opacity: .55; cursor: default; }
+  button:enabled:active { transform: translateY(3px); box-shadow: none; }
+  .controls { align-self: start; margin-top: 16px; }
+  .arrows button { min-width: 48px; font: bold 22px S,sans-serif; }
+  #panel:not([hidden]) {
+    display: grid; position: absolute; inset: 0; background: #211b39ec;
+    border-radius: 12px; z-index: 4; justify-items: center; align-content: center; gap: 18px;
+  }
+  h2 { color: var(--paper); font: 12cqw/1 J; margin: 0; }
+  :focus-visible { outline: 3px solid #7634cc; outline-offset: 4px; }
+  .sr { position:absolute; width:1px; height:1px; clip-path: inset(50%); overflow:hidden; }
+  /* On phones the page is the game. Keep navigation and restart within reach. */
+  @media (max-width: 720px), (max-height: 600px) and (orientation: landscape) {
+    :global(header), :global(footer) { display: none; }
+    :global(body) { min-height: 100svh; }
+  }
+  @media (max-width: 720px) and (orientation: portrait), (max-width: 539px) {
+    .play {
+      --pad: clamp(10px, 3svh, 32px);
+      display: flex;
+      flex-direction: column;
+      width: min(94%, 480px, calc(100svh - 200px));
+      min-width: min(94%, 260px);
+      min-height: 100svh;
+      padding: var(--pad) 0;
+      container-type: inline-size;
+    }
+    /* Size the grid and tiles against .play, not a shrink-wrapped flex child. */
+    .console, .buttons { display: contents; container-type: normal; }
+    .stats {
+      order: -1;
+      margin: 0 52px;
+      gap: 5px;
+      min-height: 48px;
+      align-items: center;
+    }
+    .stats div { padding: 8px 0 4px; font-size: clamp(8px, 2.35cqw, 11px); }
+    .stats b { font-size: clamp(19px, 5.9cqw, 30px); }
+    .intro-game a, #reset {
+      position: absolute;
+      top: var(--pad);
+      display: grid;
+      place-items: center;
+      width: 44px;
+      height: 44px;
+      border: 3px solid;
+      border-radius: 50%;
+      box-shadow: 0 3px;
+      background: var(--paper);
+      font-size: 0;
+      padding: 0;
+    }
+    .intro-game a { left: 0; }
+    .intro-game a::after { content: ''; width: 11px; height: 11px; border: solid; border-width: 0 0 4px 4px; transform: translateX(2px) rotate(45deg); }
+    #reset { right: 0; background: var(--accent); }
+    #reset::after { content: '↻'; font: bold 29px/1 sans-serif; }
+    .intro-game { align-self: stretch; margin: auto 0; padding: 12px 0; }
+    .heading { justify-content: center; margin: 0; gap: 16px; }
+    h1 { font-size: clamp(52px, 9svh, 84px); }
+    #duck { width: clamp(46px, 8svh, 78px); }
+    .intro-game > p:not(.bonus), .arrows { display: none; }
+    @media (pointer: fine) { .arrows { display: flex; justify-content: center; margin-top: 8px; } }
+    .bonus { justify-content: center; margin: 10px auto 0; gap: 6px; font-size: clamp(12px,3.65cqw,16px); max-width: none; }
+    .bonus span { font-size: 22px; -webkit-text-stroke-width: 1px; }
+    .frame, #board { width: 100%; }
+    #undo {
+      flex: none;
+      align-self: center;
+      margin: auto 0 0;
+      min-width: 120px;
+      padding: 8px 20px;
+      border-radius: 24px;
+      font-size: 28px;
+    }
+    .controls { order: 1; margin: 12px auto 0; }
+    #help { font-size: 14px; margin: 0; max-width: none; }
+    .frame { margin-bottom: 24px; }
+    @media (max-height: 690px) {
+      .play { --pad: 8px; }
+      .intro-game { padding: 8px 0; }
+      .bonus { margin-top: 4px; }
+      .controls { margin-top: 8px; }
+      .frame { margin-bottom: 16px; }
+    }
+  }
+  @media (min-width: 540px) and (max-height: 600px) and (orientation: landscape),
+         (min-width: 540px) and (max-width: 720px) and (orientation: landscape) {
+    .play { padding: 10px 0 14px; min-height: 100svh; grid-template-columns: 1fr clamp(180px,calc(100svh - 138px),45vw); gap: 0 5%; }
+    .heading { margin: 8px 0; }
+    h1 { font-size: 68px; }
+    #duck { width: 64px; }
+    p,.intro-game a { font-size: 14px; margin: 4px 0; }
+    .controls { margin-top: 0; }
+    .stats { margin-bottom: 6px; gap: 4px; }
+    .stats div { padding: 4px 0; font-size: 8px; }
+    .stats b { font-size: 22px; }
+    .buttons { margin-top: 12px; gap: 4px; }
+    .buttons button { font-size: 20px; padding: 3px; }
+    .arrows { gap: 5px; }
+    .arrows button { min-width: 44px; }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    #duck { animation: bob 3s steps(6) infinite; }
+    @keyframes bob { 50% { transform: translateY(-6px); } }
+  }
+</style>

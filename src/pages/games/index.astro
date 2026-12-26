@@ -1,0 +1,77 @@
+---
+import BaseLayout from '../../layouts/base.astro';
+import Duck from '../../components/PondDuck.astro';
+import sky from '../../assets/quest/sky.webp?url&inline';
+import lives from '../../assets/quest/lives.webp?url&inline';
+export const prerender = true;
+---
+<BaseLayout title="Games — Peter Mekhaeil" description="Play Peter’s pixel puzzles in your browser. Start with 2048 at the duck pond.">
+  <section class="banner">
+    <img class="sky" src={sky} alt="" />
+    <div class="hero">
+      <div>
+        <small><img width="72" src={lives} alt="" />PLAYER 01</small>
+        <h1>Games</h1>
+      </div>
+    </div>
+  </section>
+  <div class="wrap shelf">
+    <a class="cartridge" href="/games/2048/">
+      <div class="pond" aria-hidden="true">
+        <div class="duck"><Duck /></div>
+        <div class="blocks"><b>2</b><b>4</b><b>8</b></div>
+      </div>
+      <div class="copy">
+        <small>01 / PUZZLE</small>
+        <h2>2048</h2>
+        <p>Slide matching tiles together to reach 2048. Collect stars for the duck along the way.</p>
+        <span class="start">Play</span>
+      </div>
+    </a>
+  </div>
+</BaseLayout>
+
+<style>
+  .shelf { padding: clamp(32px,6vw,72px) 0 90px; }
+  .cartridge {
+    display: grid;
+    grid-template-columns: 45% 1fr;
+    background: #fffdf6;
+    border: 4px solid;
+    border-radius: 12px;
+    box-shadow: 6px 7px;
+    overflow: hidden;
+  }
+  .pond {
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    padding: 28px 0 36px;
+    border-right: 4px solid;
+    background: linear-gradient(#a4dcff 58%,#e2fcff 58% 60%,#68cceb 60%);
+  }
+  .blocks { display: flex; gap: 7px; }
+  .blocks b {
+    display: grid;
+    place-items: center;
+    width: clamp(64px,8vw,98px);
+    aspect-ratio: 1;
+    font: clamp(54px,7vw,84px)/1 J;
+    background: #fffaf0;
+    border: 4px solid;
+    border-radius: 9px;
+    box-shadow: inset 0 -7px #211b3926, 0 5px;
+  }
+  .blocks b:nth-child(2) { background: #8fefbc; }
+  .blocks b:last-child { background: #ffdc43; }
+  .duck { width: clamp(96px,11vw,132px); margin-bottom: 8px; }
+  .copy { padding: clamp(26px,4vw,56px); }
+  h2 { margin: 18px 0 10px; font: 82px/.8 J; }
+  p { margin: 0 0 24px; max-width: 36ch; line-height: 1.5; }
+  .start { display: inline-block; }
+  .cartridge:hover .start { transform: translateY(-3px); }
+  @media(max-width: 680px) {
+    .cartridge { grid-template-columns: 1fr; }
+    .pond { border: 0; border-bottom: 4px solid; }
+  }
+</style>

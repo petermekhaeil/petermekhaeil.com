@@ -535,8 +535,8 @@ button:disabled {
 }
 @media (max-width: 750px) {
   nav {
-    gap: 3vw;
-    font-size: clamp(12px, 3.5vw, 16px);
+    gap: clamp(6px, 2.3vw, 20px);
+    font-size: clamp(12px, 3.35vw, 16px);
   }
   .logo {
     font-size: 30px;

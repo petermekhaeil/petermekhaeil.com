@@ -8,6 +8,8 @@ const role = cv.match(/^\*\*([^|*\n]+)/m)?.[1]?.trim();
 const experience = cv.match(/\b\d+\+? years?\b/)?.[0];
 const cvCaption = [role, experience].filter(Boolean).join('  /  ');
 const pages = {
+  games: ['PLAYER 01', 'Games', 'Peter Mekhaeil'],
+  pond: ['GAMES / 01', '2048', 'Peter Mekhaeil'],
   home: [
     'PLAYER 01',
     'Peter Mekhaeil',
@@ -129,6 +131,10 @@ function sparkle(x: number, y: number, s: number) {
 
 async function artwork(page: Page, index: number) {
   switch (page) {
+    case 'games':
+    case 'pond':
+      return frame(785, 136, 310, 310, gold) +
+        group(820, 203, (await lettering('2048', 'Jersey', 138, 290)).paths);
     case 'home':
       return (
         (await sprite('island.png', 638, 85, 504, 426)) +

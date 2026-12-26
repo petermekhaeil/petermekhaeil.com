@@ -26,13 +26,15 @@ const { title, description, subTitle } = Astro.props;
               ['/writing/', 'Writing'],
               ['/about/', 'About'],
               ['/today-i-learned/', 'TIL'],
-              ['/projects/', 'Projects']
+              ['/projects/', 'Projects'],
+              ['/games/', 'Games']
             ] as const
           ).map(([href, label]) => (
             <a
               href={href}
               aria-current={
-                Astro.url.pathname.replace(/\/$/, '') === href.slice(0, -1)
+                Astro.url.pathname.replace(/\/$/, '') === href.slice(0, -1) ||
+                (href === '/games/' && Astro.url.pathname.startsWith(href))
                   ? 'page'
                   : undefined
               }>
