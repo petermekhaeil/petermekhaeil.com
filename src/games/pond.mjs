@@ -6,7 +6,7 @@ const cells = Array.from(board.children);
 const panel = byId('panel');
 const accept = byId('accept');
 const cancel = byId('cancel');
-const undo = byId('undo');
+const sound = byId('sound');
 const reset = byId('reset');
 const arrows = document.querySelectorAll('[data-dir]');
 const key = 'pm:pond:1';
@@ -14,9 +14,55 @@ const motion = matchMedia('(prefers-reduced-motion: no-preference)');
 const colors = ['#fffaf0','#90efbf','#ffdc43','#ffa459','#ff8899','#cc9aff',
   '#6fddff','#ffbcda','#c0f36c','#ffad70','#fff287'];
 let state = start();
-let previous;
 let best = 0;
 let mode;
+
+// Brief arcade effects. Create the context only after a player gesture.
+const effects = {
+  slide: ['triangle', 175, 95, 0.05, 0.05],
+  merge: ['triangle', 300, 720, 0.12, 0.1],
+  star: ['square', 780, 1520, 0.17, 0.035],
+  win: ['triangle', 260, 1550, 0.48, 0.11],
+  over: ['triangle', 340, 65, 0.45, 0.09]
+};
+const soundKey = key + ':sound';
+let enabled = true;
+let audio;
+try { enabled = localStorage.getItem(soundKey) !== 'off'; } catch {}
+
+async function playEffect(name) {
+  if (!enabled || !window.AudioContext) return;
+  try {
+    audio ??= new AudioContext();
+    if (audio.state !== 'running') await audio.resume();
+    if (!enabled) return;
+    const [type, from, to, duration, volume] = effects[name];
+    const now = audio.currentTime;
+    const tone = audio.createOscillator();
+    const gain = audio.createGain();
+    tone.type = type;
+    tone.frequency.setValueAtTime(from, now);
+    tone.frequency.exponentialRampToValueAtTime(to, now + duration);
+    gain.gain.setValueAtTime(0, now);
+    gain.gain.linearRampToValueAtTime(volume, now + 0.006);
+    gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+    tone.connect(gain).connect(audio.destination);
+    tone.start(now);
+    tone.stop(now + duration);
+  } catch { /* Sound may be blocked by the browser. Keep playing. */ }
+}
+
+function showSound() {
+  sound.setAttribute('aria-pressed', String(enabled));
+  sound.querySelector('span').textContent = enabled ? 'Sound on' : 'Sound off';
+}
+showSound();
+sound.onclick = () => {
+  enabled = !enabled;
+  showSound();
+  try { localStorage.setItem(soundKey, enabled ? 'on' : 'off'); } catch {}
+  if (enabled) playEffect('merge');
+};
 
 try {
   const saved = JSON.parse(localStorage.getItem(key));
@@ -33,15 +79,14 @@ function show(next) {
   panel.hidden = mode === 'play';
   board.inert = !panel.hidden;
   arrows.forEach(button => button.disabled = !panel.hidden);
-  undo.disabled = !previous || mode === 'reset';
   reset.disabled = !panel.hidden;
   if (panel.hidden) return;
   panel.querySelector('h2').textContent = {
     win: '2048! You win!', over: 'No moves left', reset: 'Start over?'
   }[mode];
   accept.textContent = mode === 'win' ? 'Keep playing' : 'New game';
-  cancel.hidden = mode === 'over' && !previous;
-  cancel.textContent = mode === 'over' ? 'Undo' : mode === 'win' ? 'New game' : 'Cancel';
+  cancel.hidden = mode === 'over';
+  cancel.textContent = mode === 'win' ? 'New game' : 'Cancel';
   accept.focus({preventScroll: true});
 }
 
@@ -54,7 +99,7 @@ function tile(value) {
   return el;
 }
 
-function draw(turn) {
+function draw(turn, previous) {
   const animate = turn && motion.matches;
   const bonus = turn && state.stars > previous.stars;
   cells.forEach((cell, i) => {
@@ -100,23 +145,17 @@ function move(direction) {
   if (mode !== 'play') return;
   const turn = advance(state, direction);
   if (!turn) return;
-  previous = state;
+  const previous = state;
   state = turn.state;
-  draw(turn);
+  draw(turn, previous);
+  if (mode !== 'play') playEffect(mode);
+  else if (state.stars > previous.stars) playEffect('star');
+  else playEffect(turn.points ? 'merge' : 'slide');
 }
 
-function restore() {
-  if (!previous) return;
-  state = previous;
-  previous = undefined;
-  draw();
-  board.focus({preventScroll:true});
-}
-undo.onclick = restore;
 reset.onclick = () => show('reset');
 function restart() {
   state = start();
-  previous = undefined;
   draw();
   board.focus({preventScroll:true});
 }
@@ -127,7 +166,6 @@ accept.onclick = () => {
   if (mode === 'play') board.focus({preventScroll:true});
 };
 cancel.onclick = () => {
-  if (mode === 'over') return restore();
   if (mode === 'win') return restart();
   show('play');
   reset.focus({preventScroll:true});

@@ -34,7 +34,14 @@ export const prerender = true;
           </div>
         </div>
         <div class="buttons">
-          <button id="undo" disabled>↶ Undo</button>
+          <button id="sound" aria-label="Game sound" aria-pressed="true">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" fill="currentColor">
+              <path d="M1 9h5V7h2V5h2V3h2v18h-2v-2H8v-2H6v-2H1z"/>
+              <path class="waves" d="M14 8h2v2h2v4h-2v2h-2v-2h1v-4h-1zM18 4h2v3h2v10h-2v3h-2v-3h2V7h-2z"/>
+              <path class="mute" d="M14 8h3v2h2V8h3v3h-2v2h2v3h-3v-2h-2v2h-3v-3h2v-2h-2z"/>
+            </svg>
+            <span>Sound on</span>
+          </button>
           <button id="reset" aria-label="New game">New game</button>
         </div>
         <noscript>Enable JavaScript to play.</noscript>
@@ -132,6 +139,8 @@ export const prerender = true;
     min-height: 44px; padding: 4px 10px; touch-action: manipulation;
   }
   .buttons button { flex: 1; }
+  #sound { display: flex; align-items: center; justify-content: center; gap: 6px; }
+  #sound[aria-pressed="false"] .waves, #sound[aria-pressed="true"] .mute { display: none; }
   #reset { background: var(--accent); }
   button:disabled { opacity: .55; cursor: default; }
   button:enabled:active { transform: translateY(3px); box-shadow: none; }
@@ -198,7 +207,7 @@ export const prerender = true;
     .bonus { justify-content: center; margin: 10px auto 0; gap: 6px; font-size: clamp(12px,3.65cqw,16px); max-width: none; }
     .bonus span { font-size: 22px; -webkit-text-stroke-width: 1px; }
     .frame, #board { width: 100%; }
-    #undo {
+    #sound {
       flex: none;
       align-self: center;
       margin: auto 0 0;
@@ -230,6 +239,8 @@ export const prerender = true;
     .stats div { padding: 4px 0; font-size: 8px; }
     .stats b { font-size: 22px; }
     .buttons { margin-top: 12px; gap: 4px; }
+    #sound { gap: 3px; }
+    #sound svg { width: 15px; }
     .buttons button { font-size: 20px; padding: 3px; }
     .arrows { gap: 5px; }
     .arrows button { min-width: 44px; }

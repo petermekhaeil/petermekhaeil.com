@@ -24,7 +24,15 @@ test('pond fits the phone viewport and responds to a swipe', {
     await touch.send('Input.dispatchTouchEvent', {type:'touchStart',touchPoints:[{x,y}]});
     await touch.send('Input.dispatchTouchEvent', {type:'touchMove',touchPoints:[{x:x+dx,y}]});
     await touch.send('Input.dispatchTouchEvent', {type:'touchEnd',touchPoints:[]});
-    await page.waitForSelector('#undo:enabled');
+    await page.waitForFunction(before => {
+      const after = Array.from(document.querySelectorAll('.cell'), cell => cell.textContent);
+      return after.some((value, i) => value !== before[i]);
+    }, cells);
+    const sound = page.locator('#sound');
+    await sound.click();
+    assert.equal(await sound.getAttribute('aria-pressed'), 'false');
+    await page.reload();
+    assert.equal(await sound.getAttribute('aria-pressed'), 'false');
     await page.close();
   }
 });
