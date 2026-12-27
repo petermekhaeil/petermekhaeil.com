@@ -9,7 +9,12 @@ export const prerender = true;
     <img class="sky" src={sky} alt="" />
     <div class="play">
       <div class="intro-game">
-        <a href="/games/" aria-label="Back to games">← Games</a>
+        <a href="/games/" aria-label="Back to games">
+          <svg class="phone-icon" viewBox="0 0 24 24" aria-hidden="true">
+            <path d="M15.5 5 8.5 12l7 7" />
+          </svg>
+          <span>← Games</span>
+        </a>
         <div class="heading">
           <h1 id="title">2048</h1>
           <div id="duck"><Duck /></div>
@@ -42,7 +47,12 @@ export const prerender = true;
             </svg>
             <span>Sound on</span>
           </button>
-          <button id="reset" aria-label="New game">New game</button>
+          <button id="reset" aria-label="New game">
+            <svg class="phone-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M19.5 9a8 8 0 1 0 .25 5M20 3.5V9h-5.5" />
+            </svg>
+            <span>New game</span>
+          </button>
         </div>
         <noscript>Enable JavaScript to play.</noscript>
       </div>
@@ -82,6 +92,7 @@ export const prerender = true;
     align-content: center;
   }
   .intro-game { align-self: end; }
+  .phone-icon { display: none; }
   .intro-game a { font-weight: bold; }
   .intro-game a:hover { text-decoration: underline; }
   .heading { display:flex; align-items: end; gap: 6%; margin: 24px 0; }
@@ -182,7 +193,7 @@ export const prerender = true;
     .stats b { font-size: clamp(19px, 5.9cqw, 30px); }
     .intro-game a, #reset {
       position: absolute;
-      top: var(--pad);
+      top: calc(var(--pad) + 2px);
       display: grid;
       place-items: center;
       width: 44px;
@@ -191,13 +202,22 @@ export const prerender = true;
       border-radius: 50%;
       box-shadow: 0 3px;
       background: var(--paper);
-      font-size: 0;
+      grid-template: 1fr / 1fr;
       padding: 0;
     }
     .intro-game a { left: 0; }
-    .intro-game a::after { content: ''; width: 11px; height: 11px; border: solid; border-width: 0 0 4px 4px; transform: translateX(2px) rotate(45deg); }
+    .intro-game a span, #reset span { display: none; }
+    .phone-icon {
+      display: block;
+      width: 24px;
+      height: 24px;
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 3.5;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+    }
     #reset { right: 0; background: var(--accent); }
-    #reset::after { content: '↻'; font: bold 29px/1 sans-serif; }
     .intro-game { align-self: stretch; margin: auto 0; padding: 12px 0; }
     .heading { justify-content: center; margin: 0; gap: 16px; }
     h1 { font-size: clamp(52px, 9svh, 84px); }
