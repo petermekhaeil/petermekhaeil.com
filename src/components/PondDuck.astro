@@ -1,0 +1,32 @@
+---
+const palette: Record<string,string> = {
+  x:'#211b39', y:'#ffdc43', h:'#fff899', o:'#ff993b', w:'#fffaf0', b:'#448fda'
+};
+const pixels = [
+  '         xxxx         ',
+  '       xxyyyyxx       ',
+  '      xyyhhhyyyx      ',
+  '     xyhhyyyyyyyx     ',
+  '     xhyyyyyxxyyx     ',
+  '     xyyyyyywxyyxxxx  ',
+  '     xyyyyyyxxyxoooox ',
+  ' xx  xyyyyyyyyyxxxxxx ',
+  ' xyxxxyyyyyyyyyxoox   ',
+  ' xhyyyyyyyyyyyyyxx    ',
+  ' xyyyxxxxxyyyyyyyx    ',
+  '  xyxyhhhhxyyyyyyx    ',
+  '  xoyyyyyxyyyyyyox    ',
+  '   xoooooyyyyyyox     ',
+  '    xxxxxxxxxxxx      ',
+  '  bbbbbbbbbbbbbbbbbb  ',
+  'wwww  wwwwwww  wwwwwww',
+  '   bbbbbbbbbbbbbbbb   '
+];
+---
+<svg viewBox="0 0 22 18" aria-hidden="true" shape-rendering="crispEdges">
+  {Object.entries(palette).map(([key,fill]) =>
+    <path fill={fill} d={pixels.map((row,y) => [...row].map((c,x) =>
+      c === key ? `M${x} ${y}h1v1h-1z` : '').join('')).join('')} />
+  )}
+</svg>
+<style>svg { display: block; width: 100%; }</style>
